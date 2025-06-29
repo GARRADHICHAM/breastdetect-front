@@ -1,6 +1,7 @@
-import React from 'react';
+import dynamic from 'next/dynamic';
 import Layout from '../components/Layout';
-import ImageUploader from '../components/ImageUploader';
+
+const ImageUploader = dynamic(() => import('../components/ImageUploader'), { ssr: false });
 
 export default function Segmentation() {
     // Sample case data

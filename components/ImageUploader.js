@@ -22,8 +22,13 @@ const ImageUploader = () => {
   const [loading, setLoading] = useState(true);
   const [isDicomFile, setIsDicomFile] = useState(false);
   const [dicomMetadata, setDicomMetadata] = useState(null);
-  const [isMobile] = useState(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+  const [isMobile, setIsMobile] = useState(false);
 
+useEffect(() => {
+  if (typeof navigator !== 'undefined') {
+    setIsMobile(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+  }
+}, []);
 
   const biRadsCategories = [
     { value: '', label: 'Select BI-RADS Type' },
@@ -717,21 +722,17 @@ const ImageUploader = () => {
 
   // Add this useEffect to get current user info (add this near your other useEffects)
   useEffect(() => {
-    // Get current user info - replace this with your actual user management logic
-    const getUserInfo = () => {
-      // This is a placeholder - replace with your actual user authentication
-      const user = {
-        id: localStorage.getItem('userId') || 'user_' + Date.now(),
-        name: localStorage.getItem('userName') || 'Current User',
-        username: localStorage.getItem('username') || 'currentuser'
-      };
-
-      setCurrentUser(user);
-      setLoading(false);
+  // Only run in the browser
+  if (typeof window !== 'undefined') {
+    const user = {
+      id: localStorage.getItem('userId') || 'user_' + Date.now(),
+      name: localStorage.getItem('userName') || 'Current User',
+      username: localStorage.getItem('username') || 'currentuser'
     };
-
-    getUserInfo();
-  }, []);
+    setCurrentUser(user);
+    setLoading(false);
+  }
+}, []);
 
 // ...existing code...
 return (
