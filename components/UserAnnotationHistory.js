@@ -76,7 +76,7 @@ const UserAnnotationHistory = () => {
                 }
             }
 
-            const response = await axios.get(`http://192.168.43.186:8000/api/api/annotations/user/${userId}`, {
+            const response = await axios.get(`https://breastdetect-back.onrender.com/api/api/annotations/user/${userId}`, {
                 params: {
                     skip: (currentPage - 1) * itemsPerPage,
                     limit: itemsPerPage,
@@ -99,7 +99,7 @@ const UserAnnotationHistory = () => {
 
     const fetchAnnotationStats = async () => {
         try {
-            const response = await axios.get(`http://192.168.43.186:8000/api/api/annotations/stats/user/${userId}`);
+            const response = await axios.get(`https://breastdetect-back.onrender.com/api/api/annotations/stats/user/${userId}`);
             setStats(response.data);
         } catch (err) {
             console.error('Failed to fetch annotation stats:', err);

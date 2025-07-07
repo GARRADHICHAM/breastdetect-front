@@ -69,7 +69,7 @@ const ProfileSettingsModal = ({ isOpen, onClose, currentUser, onUserUpdate }) =>
       }
 
       // Make API call
-      const response = await fetch('http://192.168.43.186:8000/api/auth/profile', {
+      const response = await fetch('https://breastdetect-back.onrender.com/api/auth/profile', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

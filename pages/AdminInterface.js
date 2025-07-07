@@ -28,7 +28,7 @@ import {
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
 import { useAuth } from '../context/AuthContext';
 // Define the base URL for your FastAPI backend
-const API_URL = 'http://192.168.43.186:8000/api';
+const API_URL = 'https://breastdetect-back.onrender.com/api';
 
 const AdminInterface = () => {
   const [activeTab, setActiveTab] = useState('dashboard');

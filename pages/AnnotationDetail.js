@@ -73,7 +73,7 @@ const AnnotationDetail = () => {
     const fetchAnnotationDetail = async () => {
         try {
             setLoading(true);
-            const response = await axios.get(`http://192.168.43.186:8000/api/api/annotations/${id}`);
+            const response = await axios.get(`https://breastdetect-back.onrender.com/api/api/annotations/${id}`);
             setAnnotation(response.data);
             setSelectedCategory(response.data.birads_category)
             setSelectedLesionType(response.data.lesion_type)
@@ -100,7 +100,7 @@ const AnnotationDetail = () => {
                 try {
                     setMaskLoading(true); // Start loading
                     // Use the new AWS path segmentation endpoint with query parameters
-                    const response = await fetch(`http://192.168.43.186:8000/api/segment-from-aws-path?aws_path=${encodeURIComponent(annotation.image_path)}&return_format=image`, {
+                    const response = await fetch(`https://breastdetect-back.onrender.com/api/segment-from-aws-path?aws_path=${encodeURIComponent(annotation.image_path)}&return_format=image`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -141,7 +141,7 @@ const AnnotationDetail = () => {
         try {
             setLoadingStats(true);
             setStatsError(null);
-            const response = await axios.get(`http://192.168.43.186:8000/api/api/annotations/stats/image/${imageId}`);
+            const response = await axios.get(`https://breastdetect-back.onrender.com/api/api/annotations/stats/image/${imageId}`);
             setImageStats(response.data);
         } catch (err) {
             console.error('Failed to fetch image statistics:', err);
@@ -180,7 +180,7 @@ const AnnotationDetail = () => {
 
             // Send update request
             const response = await axios.put(
-                `http://192.168.43.186:8000/api/api/updateAnnotations/${id}`,
+                `https://breastdetect-back.onrender.com/api/api/updateAnnotations/${id}`,
                 updatePayload
             );
 
@@ -807,7 +807,7 @@ const AnnotationDetail = () => {
 
                     if (imageUrl) {
                         try {
-                            const proxyResponse = await fetch(`http://192.168.43.186:8000/api/api/get-image-for-pdf`, {
+                            const proxyResponse = await fetch(`https://breastdetect-back.onrender.com/api/api/get-image-for-pdf`, {
                                 method: 'POST',
                                 headers: {
                                     'Content-Type': 'application/json',
