@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   
     try {
       // Forward the request to your FastAPI backend
-      const response = await fetch('https://breastdetect-back.onrender.com/auth/me', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/me`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }

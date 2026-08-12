@@ -37,18 +37,16 @@ export default function Sidebar() {
     { value: 'other', label: 'Other' }
   ];
   return (
-    <div className="w-72  rounded-lg ">
-
-
-      <div className='bg-white rounded-lg border-gray-300 border  p-4'>
-        <h2 className="text-2xl font-bold mb-4">Annotation Tools</h2>
+    <div className="w-72">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <h2 className="text-lg font-semibold text-slate-900 mb-4">Annotation Tools</h2>
         <div className="space-y-4">
           <div>
-            <p className="text-gray-600 mb-2">Lesion Type :</p>
+            <p className="text-sm text-slate-500 mb-1.5">Lesion Type</p>
             <select
               value={selectedLesionType}
               onChange={(e) => setSelectedLesionType(e.target.value)}
-              className="w-full bg-gray-100 p-2 rounded-md border border-gray-300"
+              className="w-full bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
             >
               {lesionTypes.map((lesion) => (
                 <option key={lesion.value} value={lesion.value}>
@@ -59,11 +57,11 @@ export default function Sidebar() {
           </div>
 
           <div>
-            <p className="text-gray-600 mb-2">BI-RADS Rating :</p>
+            <p className="text-sm text-slate-500 mb-1.5">BI-RADS Rating</p>
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="w-full bg-gray-100 p-2 rounded-md border border-gray-300"
+              className="w-full bg-slate-50 p-2.5 rounded-lg border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
             >
               {biRadsCategories.map((category) => (
                 <option key={category.value} value={category.value}>
@@ -73,9 +71,7 @@ export default function Sidebar() {
             </select>
           </div>
 
-          
-
-          <button className="w-full bg-green-500 text-white py-3 rounded-md">
+          <button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg transition-colors shadow-sm">
             Save
           </button>
         </div>

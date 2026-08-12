@@ -76,7 +76,7 @@ const UserAnnotationHistory = () => {
                 }
             }
 
-            const response = await axios.get(`https://breastdetect-back.onrender.com/api/api/annotations/user/${userId}`, {
+            const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/api/annotations/user/${userId}`, {
                 params: {
                     skip: (currentPage - 1) * itemsPerPage,
                     limit: itemsPerPage,
@@ -99,7 +99,7 @@ const UserAnnotationHistory = () => {
 
     const fetchAnnotationStats = async () => {
         try {
-            const response = await axios.get(`https://breastdetect-back.onrender.com/api/api/annotations/stats/user/${userId}`);
+            const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/api/annotations/stats/user/${userId}`);
             setStats(response.data);
         } catch (err) {
             console.error('Failed to fetch annotation stats:', err);
@@ -133,7 +133,7 @@ const UserAnnotationHistory = () => {
     // Get badge color for BI-RADS category
     const getBiRadsBadgeColor = (category) => {
         const colors = {
-            '0': 'bg-gray-500',
+            '0': 'bg-slate-500',
             '1': 'bg-green-500',
             '2': 'bg-green-400',
             '3': 'bg-yellow-500',
@@ -141,7 +141,7 @@ const UserAnnotationHistory = () => {
             '5': 'bg-red-500',
             '6': 'bg-red-600',
         };
-        return colors[category] || 'bg-blue-500';
+        return colors[category] || 'bg-indigo-500';
     };
 
     // Prepare chart data if stats are available
@@ -167,18 +167,18 @@ const UserAnnotationHistory = () => {
 
     return (
         <div className="container mx-auto p-4 max-w-7xl">
-            <h1 className="text-3xl font-bold mb-6 text-gray-800">Your Annotation History</h1>
+            <h1 className="text-3xl font-bold mb-6 text-slate-800">Your Annotation History</h1>
 
             {/* Stats Summary Cards */}
             {stats && (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
                     <div className="bg-white rounded-lg shadow p-6">
-                        <h3 className="text-lg font-semibold text-gray-700 mb-4">Total Annotations</h3>
-                        <p className="text-4xl font-bold text-blue-600">{stats.total_annotations}</p>
+                        <h3 className="text-lg font-semibold text-slate-700 mb-4">Total Annotations</h3>
+                        <p className="text-4xl font-bold text-indigo-600">{stats.total_annotations}</p>
                     </div>
 
                     <div className="bg-white rounded-lg shadow p-6">
-                        <h3 className="text-lg font-semibold text-gray-700 mb-4">BI-RADS Distribution</h3>
+                        <h3 className="text-lg font-semibold text-slate-700 mb-4">BI-RADS Distribution</h3>
                         <div className="flex justify-around">
                             {stats.birads_distribution.map(item => (
                                 <div key={item._id} className="text-center">
@@ -192,7 +192,7 @@ const UserAnnotationHistory = () => {
                     </div>
 
                     <div className="bg-white rounded-lg shadow p-6">
-                        <h3 className="text-lg font-semibold text-gray-700 mb-4">Recent Activity</h3>
+                        <h3 className="text-lg font-semibold text-slate-700 mb-4">Recent Activity</h3>
                         {activityChartData && (
                             <div className="h-32">
                                 <Line
@@ -224,12 +224,12 @@ const UserAnnotationHistory = () => {
             <div className="bg-white rounded-lg shadow p-4 mb-6">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Date Range</label>
+                        <label className="block text-sm font-medium text-slate-700 mb-1">Date Range</label>
                         <select
                             name="date_range"
                             value={filters.date_range}
                             onChange={handleFilterChange}
-                            className="w-full rounded-md border border-gray-300 p-2"
+                            className="w-full rounded-md border border-slate-300 p-2"
                         >
                             <option value="">All Time</option>
                             <option value="7">Last 7 Days</option>
@@ -240,12 +240,12 @@ const UserAnnotationHistory = () => {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">BI-RADS Category</label>
+                        <label className="block text-sm font-medium text-slate-700 mb-1">BI-RADS Category</label>
                         <select
                             name="birads_category"
                             value={filters.birads_category}
                             onChange={handleFilterChange}
-                            className="w-full rounded-md border border-gray-300 p-2"
+                            className="w-full rounded-md border border-slate-300 p-2"
                         >
                             <option value="">All Categories</option>
                             <option value="0">0 - Incomplete</option>
@@ -259,12 +259,12 @@ const UserAnnotationHistory = () => {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Lesion Type</label>
+                        <label className="block text-sm font-medium text-slate-700 mb-1">Lesion Type</label>
                         <select
                             name="lesion_type"
                             value={filters.lesion_type}
                             onChange={handleFilterChange}
-                            className="w-full rounded-md border border-gray-300 p-2"
+                            className="w-full rounded-md border border-slate-300 p-2"
                         >
                             <option value="">All Types</option>
                             <option value="mass">Mass</option>
@@ -279,12 +279,12 @@ const UserAnnotationHistory = () => {
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Sort By</label>
+                        <label className="block text-sm font-medium text-slate-700 mb-1">Sort By</label>
                         <select
                             name="sort"
                             value={filters.sort}
                             onChange={handleFilterChange}
-                            className="w-full rounded-md border border-gray-300 p-2"
+                            className="w-full rounded-md border border-slate-300 p-2"
                         >
                             {sortOptions.map(option => (
                                 <option key={option.value} value={option.value}>
@@ -299,7 +299,7 @@ const UserAnnotationHistory = () => {
             {/* Loading State */}
             {loading && (
                 <div className="flex justify-center items-center p-12">
-                    <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+                    <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-500"></div>
                 </div>
             )}
 
@@ -312,15 +312,15 @@ const UserAnnotationHistory = () => {
 
             {/* Annotation Cards Grid */}
             {!loading && annotations.length === 0 ? (
-                <div className="bg-gray-50 p-12 text-center rounded-lg border border-gray-200">
-                    <p className="text-xl text-gray-500">No annotations found matching your criteria.</p>
+                <div className="bg-slate-50 p-12 text-center rounded-lg border border-slate-200">
+                    <p className="text-xl text-slate-500">No annotations found matching your criteria.</p>
                 </div>
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                     {annotations.map(annotation => (
                         <div key={annotation._id} className="bg-white rounded-lg shadow overflow-hidden hover:shadow-lg transition-shadow">
                             {/* Card Header with Image Preview */}
-                            <div className="h-48 bg-gray-100 relative overflow-hidden">
+                            <div className="h-48 bg-slate-100 relative overflow-hidden">
                                 {annotation.image_path ? (
                                     <img
                                         src={annotation.image_path}
@@ -328,8 +328,8 @@ const UserAnnotationHistory = () => {
                                         className="w-full h-full object-cover"
                                     />
                                 ) : (
-                                    <div className="flex items-center justify-center h-full bg-gray-200">
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <div className="flex items-center justify-center h-full bg-slate-200">
+                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                         </svg>
                                     </div>
@@ -344,19 +344,19 @@ const UserAnnotationHistory = () => {
                             {/* Card Body */}
                             <div className="p-4">
                                 <div className="flex justify-between items-start mb-2">
-                                    <h3 className="font-semibold text-gray-800 truncate">
+                                    <h3 className="font-semibold text-slate-800 truncate">
                                         {annotation.file_name || 'Unnamed Image'}
                                     </h3>
-                                    <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">
+                                    <span className="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">
                                         {annotation.lesion_type || 'Unspecified'}
                                     </span>
                                 </div>
 
-                                <p className="text-sm text-gray-600 mb-3 line-clamp-2 h-10">
+                                <p className="text-sm text-slate-600 mb-3 line-clamp-2 h-10">
                                     {annotation.notes || 'No additional notes provided.'}
                                 </p>
 
-                                <div className="flex justify-between items-center text-xs text-gray-500">
+                                <div className="flex justify-between items-center text-xs text-slate-500">
                                     <div>
                                         {formatDate(annotation.annotation_date)}
                                     </div>
@@ -367,8 +367,8 @@ const UserAnnotationHistory = () => {
                             </div>
 
                             {/* Card Footer */}
-                            <div className="px-4 py-3 bg-gray-50 border-t border-gray-100 flex justify-between items-center">
-                                <span className="text-xs text-gray-500">
+                            <div className="px-4 py-3 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+                                <span className="text-xs text-slate-500">
                                     ID: {annotation._id.substring(0, 8)}...
                                 </span>
                                 <Link
@@ -377,7 +377,7 @@ const UserAnnotationHistory = () => {
                                         query: { id: annotation._id }
                                     }}
                                 >
-                                    <button className="text-blue-600 hover:cursor-pointer hover:text-blue-800 text-sm font-medium">
+                                    <button className="text-indigo-600 hover:cursor-pointer hover:text-indigo-800 text-sm font-medium">
                                         View Details
                                     </button>
                                 </Link>
@@ -395,8 +395,8 @@ const UserAnnotationHistory = () => {
                             onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
                             disabled={currentPage === 1}
                             className={`px-4 py-2 rounded-l-md border ${currentPage === 1
-                                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                                : 'bg-white text-gray-700 hover:bg-gray-50'
+                                ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                : 'bg-white text-slate-700 hover:bg-slate-50'
                                 }`}
                         >
                             Previous
@@ -421,8 +421,8 @@ const UserAnnotationHistory = () => {
                                     key={i}
                                     onClick={() => setCurrentPage(pageNum)}
                                     className={`px-4 py-2 border-t border-b ${currentPage === pageNum
-                                        ? 'bg-blue-50 border-blue-500 text-blue-600 font-medium'
-                                        : 'bg-white text-gray-700 hover:bg-gray-50'
+                                        ? 'bg-indigo-50 border-indigo-500 text-indigo-600 font-medium'
+                                        : 'bg-white text-slate-700 hover:bg-slate-50'
                                         } ${i === 0 ? '' : 'border-l'}`}
                                 >
                                     {pageNum}
@@ -434,8 +434,8 @@ const UserAnnotationHistory = () => {
                             onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
                             disabled={currentPage === totalPages}
                             className={`px-4 py-2 rounded-r-md border ${currentPage === totalPages
-                                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                                : 'bg-white text-gray-700 hover:bg-gray-50'
+                                ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                : 'bg-white text-slate-700 hover:bg-slate-50'
                                 }`}
                         >
                             Next

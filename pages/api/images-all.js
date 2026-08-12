@@ -3,7 +3,7 @@ export default async function handler(req, res) {
     
     try {
       // Replace this URL with your actual backend API URL
-      const apiUrl = `https://breastdetect-back.onrender.com/api/images-all/?skip=${skip}&limit=${limit}`;
+      const apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/api/images-all/?skip=${skip}&limit=${limit}`;
       
       const response = await fetch(apiUrl);
       

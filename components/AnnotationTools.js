@@ -19,19 +19,19 @@ export default function AnnotationTools() {
       <h2 className="text-2xl font-bold mb-4">Annotation Tools</h2>
       <div className="space-y-4">
         <div>
-          <p className="text-gray-600 mb-2">Lesion Type :</p>
-          <div className="bg-gray-100 p-3 rounded-md">
+          <p className="text-slate-600 mb-2">Lesion Type :</p>
+          <div className="bg-slate-100 p-3 rounded-md">
             <p>Mass</p>
           </div>
         </div>
 
         <div>
-          <p className="text-gray-600 mb-2">BI-RADS Rating :</p>
+          <p className="text-slate-600 mb-2">BI-RADS Rating :</p>
           <Select
             value={selectedCategory}
             onValueChange={setSelectedCategory}
           >
-            <SelectTrigger className="w-full bg-gray-100">
+            <SelectTrigger className="w-full bg-slate-100">
               <SelectValue placeholder="Select BI-RADS Category" />
             </SelectTrigger>
             <SelectContent>
@@ -44,7 +44,7 @@ export default function AnnotationTools() {
           </Select>
         </div>
 
-        <button className="w-full bg-blue-500 text-white py-3 rounded-md mt-6">
+        <button className="w-full bg-indigo-500 text-white py-3 rounded-md mt-6">
           Brush Tool
         </button>
 

@@ -57,7 +57,7 @@ export default function ImageViewer({ caseId, patientAge, date }) {
     if (!currentImage && images.length === 0) {
         return (
             <div className="bg-white p-6 rounded-lg">
-                <div className="text-gray-500 p-4 bg-gray-100 rounded-md">
+                <div className="text-slate-500 p-4 bg-slate-100 rounded-md">
                     No images available.
                 </div>
             </div>
@@ -69,18 +69,18 @@ export default function ImageViewer({ caseId, patientAge, date }) {
             <div className="mb-6">
                 <h1 className="text-3xl font-bold mb-2">MammoAnnotate Pro</h1>
                 <div className="flex items-center justify-between">
-                    <p className="text-gray-600">
+                    <p className="text-slate-600">
                         Case ID: {caseId} | Patient age:{patientAge} | Date:{date}
                     </p>
                     <div className="flex items-center">
-                        <div className="w-6 h-6 bg-blue-500 rounded-full mr-2"></div>
-                        <div className="w-40 h-2 bg-gray-200 rounded-full relative mr-2">
+                        <div className="w-6 h-6 bg-indigo-500 rounded-full mr-2"></div>
+                        <div className="w-40 h-2 bg-slate-200 rounded-full relative mr-2">
                             <div
-                                className="absolute top-0 left-0 h-2 bg-blue-500 rounded-full"
+                                className="absolute top-0 left-0 h-2 bg-indigo-500 rounded-full"
                                 style={{ width: `${progressPercentage}%` }}
                             ></div>
                         </div>
-                        <p className="text-gray-600">Image {currentImageNumber} of {totalImages}</p>
+                        <p className="text-slate-600">Image {currentImageNumber} of {totalImages}</p>
                     </div>
                 </div>
             </div>
@@ -124,7 +124,7 @@ export default function ImageViewer({ caseId, patientAge, date }) {
             <div className="flex justify-between mt-8">
                 <div className="flex items-center space-x-4">
                     <button
-                        className="w-10 h-10 flex items-center justify-center bg-white border border-gray-300 rounded-full tool-button"
+                        className="w-10 h-10 flex items-center justify-center bg-white border border-slate-300 rounded-full tool-button"
                         onClick={handleZoomIn}
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -133,7 +133,7 @@ export default function ImageViewer({ caseId, patientAge, date }) {
                     </button>
 
                     <button
-                        className="w-10 h-10 flex items-center justify-center bg-white border border-gray-300 rounded-full tool-button"
+                        className="w-10 h-10 flex items-center justify-center bg-white border border-slate-300 rounded-full tool-button"
                         onClick={handleReset}
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -142,7 +142,7 @@ export default function ImageViewer({ caseId, patientAge, date }) {
                     </button>
 
                     <button
-                        className="w-10 h-10 flex items-center justify-center bg-white border border-gray-300 rounded-full tool-button"
+                        className="w-10 h-10 flex items-center justify-center bg-white border border-slate-300 rounded-full tool-button"
                         onClick={handleZoomOut}
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -150,14 +150,14 @@ export default function ImageViewer({ caseId, patientAge, date }) {
                         </svg>
                     </button>
 
-                    <div className="px-4 py-2 bg-white border border-gray-300 rounded-md">
+                    <div className="px-4 py-2 bg-white border border-slate-300 rounded-md">
                         {zoomLevel}%
                     </div>
                 </div>
 
                 <div className="flex items-center space-x-4">
                     <button
-                        className={`px-6 py-2 ${currentImageNumber > 1 ? 'bg-gray-100 text-gray-800' : 'bg-gray-100 text-gray-400 cursor-not-allowed'} hover:cursor-pointer rounded-md`}
+                        className={`px-6 py-2 ${currentImageNumber > 1 ? 'bg-slate-100 text-slate-800' : 'bg-slate-100 text-slate-400 cursor-not-allowed'} hover:cursor-pointer rounded-md`}
                         onClick={goToPreviousImage}
                         disabled={currentImageNumber <= 1}
                     >
@@ -165,7 +165,7 @@ export default function ImageViewer({ caseId, patientAge, date }) {
                     </button>
 
                     <button
-                        className={`px-6 py-2 ${currentImageNumber < totalImages ? 'bg-blue-500 text-white' : 'bg-blue-300 text-white cursor-not-allowed'} hover:cursor-pointer rounded-md`}
+                        className={`px-6 py-2 ${currentImageNumber < totalImages ? 'bg-indigo-500 text-white' : 'bg-indigo-300 text-white cursor-not-allowed'} hover:cursor-pointer rounded-md`}
                         onClick={goToNextImage}
                         disabled={currentImageNumber >= totalImages}
                     >

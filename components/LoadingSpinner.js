@@ -9,8 +9,8 @@ export default function LoadingSpinner({ size = 'medium', message = 'Loading...'
 
   return (
     <div className="flex flex-col items-center justify-center">
-      <div className={`spinner-border animate-spin inline-block ${sizeClasses[size]} rounded-full border-t-transparent border-blue-500 mb-2`}></div>
-      {message && <p className="text-gray-600 text-sm">{message}</p>}
+      <div className={`spinner-border animate-spin inline-block ${sizeClasses[size]} rounded-full border-t-transparent border-indigo-500 mb-2`}></div>
+      {message && <p className="text-slate-500 text-sm">{message}</p>}
     </div>
   );
 }

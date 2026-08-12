@@ -14,7 +14,7 @@ import {
     ResponsiveContainer,
     Cell // Added the missing Cell import
   } from 'recharts';
-import { Database, FileImage, BarChart2, Award, Info } from 'lucide-react';
+import { Database, BarChart2, Award, Info } from 'lucide-react';
 
 export default function Dashboard() {
     const [dbStats, setDbStats] = useState({
@@ -84,39 +84,25 @@ export default function Dashboard() {
 
     return (
         <Layout>
-            <div className="min-h-screen bg-gray-50 rounded-lg">
-                <div className="bg-white shadow rounded-lg">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="flex justify-between items-center py-6">
-                            <div className="flex items-center">
-                                <FileImage className="h-8 w-8 text-blue-600" />
-                                <h1 className="ml-3 text-2xl font-bold text-gray-900">MammoAnnotate Pro</h1>
-                            </div>
-                            <nav className="flex space-x-4">
-                                <a href="#" className="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">Dashboard</a>
-                                <a href="#" className="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">AI Segmentation</a>
-                                <a href="#" className="text-gray-500 hover:text-gray-700 px-3 py-2 rounded-md text-sm font-medium">Sign Out</a>
-                            </nav>
-                        </div>
-                    </div>
+            <div>
+                <div className="mb-8">
+                    <h1 className="text-2xl font-semibold text-slate-900">Dashboard</h1>
+                    <p className="mt-1 text-sm text-slate-500">Overview of the annotation platform and model performance</p>
                 </div>
-
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                    <h2 className="text-lg font-semibold mb-6">Dashboard Overview</h2>
 
                     {/* Stats Overview Cards */}
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-8">
-                        <div className="bg-white overflow-hidden shadow rounded-lg">
-                            <div className="px-4 py-5 sm:p-6">
+                        <div className="bg-white overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                            <div className="px-5 py-5">
                                 <div className="flex items-center">
-                                    <div className="flex-shrink-0 bg-blue-500 rounded-md p-3">
-                                        <Database className="h-6 w-6 text-white" />
+                                    <div className="flex-shrink-0 bg-indigo-50 rounded-xl p-3">
+                                        <Database className="h-6 w-6 text-indigo-600" />
                                     </div>
-                                    <div className="ml-5 w-0 flex-1">
+                                    <div className="ml-4 w-0 flex-1">
                                         <dl>
-                                            <dt className="text-sm font-medium text-gray-500 truncate">Total Images</dt>
+                                            <dt className="text-sm font-medium text-slate-500 truncate">Total Images</dt>
                                             <dd className="flex items-baseline">
-                                                <div className="text-2xl font-semibold text-gray-900">{dbStats.totalImages}</div>
+                                                <div className="text-2xl font-semibold text-slate-900">{dbStats.totalImages}</div>
                                             </dd>
                                         </dl>
                                     </div>
@@ -124,17 +110,17 @@ export default function Dashboard() {
                             </div>
                         </div>
 
-                        <div className="bg-white overflow-hidden shadow rounded-lg">
-                            <div className="px-4 py-5 sm:p-6">
+                        <div className="bg-white overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                            <div className="px-5 py-5">
                                 <div className="flex items-center">
-                                    <div className="flex-shrink-0 bg-green-500 rounded-md p-3">
-                                        <BarChart2 className="h-6 w-6 text-white" />
+                                    <div className="flex-shrink-0 bg-emerald-50 rounded-xl p-3">
+                                        <BarChart2 className="h-6 w-6 text-emerald-600" />
                                     </div>
-                                    <div className="ml-5 w-0 flex-1">
+                                    <div className="ml-4 w-0 flex-1">
                                         <dl>
-                                            <dt className="text-sm font-medium text-gray-500 truncate">Database Size</dt>
+                                            <dt className="text-sm font-medium text-slate-500 truncate">Database Size</dt>
                                             <dd className="flex items-baseline">
-                                                <div className="text-2xl font-semibold text-gray-900">{dbStats.totalSizeGB} GB</div>
+                                                <div className="text-2xl font-semibold text-slate-900">{dbStats.totalSizeGB} GB</div>
                                             </dd>
                                         </dl>
                                     </div>
@@ -142,17 +128,17 @@ export default function Dashboard() {
                             </div>
                         </div>
 
-                        <div className="bg-white overflow-hidden shadow rounded-lg">
-                            <div className="px-4 py-5 sm:p-6">
+                        <div className="bg-white overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                            <div className="px-5 py-5">
                                 <div className="flex items-center">
-                                    <div className="flex-shrink-0 bg-purple-500 rounded-md p-3">
-                                        <Award className="h-6 w-6 text-white" />
+                                    <div className="flex-shrink-0 bg-violet-50 rounded-xl p-3">
+                                        <Award className="h-6 w-6 text-violet-600" />
                                     </div>
-                                    <div className="ml-5 w-0 flex-1">
+                                    <div className="ml-4 w-0 flex-1">
                                         <dl>
-                                            <dt className="text-sm font-medium text-gray-500 truncate">Model Accuracy</dt>
+                                            <dt className="text-sm font-medium text-slate-500 truncate">Model Accuracy</dt>
                                             <dd className="flex items-baseline">
-                                                <div className="text-2xl font-semibold text-gray-900">{(dbStats.modelMetrics.accuracy * 100).toFixed(1)}%</div>
+                                                <div className="text-2xl font-semibold text-slate-900">{(dbStats.modelMetrics.accuracy * 100).toFixed(1)}%</div>
                                             </dd>
                                         </dl>
                                     </div>
@@ -160,17 +146,17 @@ export default function Dashboard() {
                             </div>
                         </div>
 
-                        <div className="bg-white overflow-hidden shadow rounded-lg">
-                            <div className="px-4 py-5 sm:p-6">
+                        <div className="bg-white overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                            <div className="px-5 py-5">
                                 <div className="flex items-center">
-                                    <div className="flex-shrink-0 bg-yellow-500 rounded-md p-3">
-                                        <Info className="h-6 w-6 text-white" />
+                                    <div className="flex-shrink-0 bg-amber-50 rounded-xl p-3">
+                                        <Info className="h-6 w-6 text-amber-600" />
                                     </div>
-                                    <div className="ml-5 w-0 flex-1">
+                                    <div className="ml-4 w-0 flex-1">
                                         <dl>
-                                            <dt className="text-sm font-medium text-gray-500 truncate">Dice Score</dt>
+                                            <dt className="text-sm font-medium text-slate-500 truncate">Dice Score</dt>
                                             <dd className="flex items-baseline">
-                                                <div className="text-2xl font-semibold text-gray-900">{(dbStats.modelMetrics.diceScore * 100).toFixed(1)}%</div>
+                                                <div className="text-2xl font-semibold text-slate-900">{(dbStats.modelMetrics.diceScore * 100).toFixed(1)}%</div>
                                             </dd>
                                         </dl>
                                     </div>
@@ -182,9 +168,9 @@ export default function Dashboard() {
                     {/* Main Content Grid */}
                     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                         {/* BI-RADS Distribution */}
-                        <div className="bg-white overflow-hidden shadow rounded-lg">
-                            <div className="px-4 py-5 sm:p-6">
-                                <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">BI-RADS Classification Distribution</h3>
+                        <div className="bg-white overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                            <div className="px-5 py-5">
+                                <h3 className="text-base font-semibold text-slate-900 mb-4">BI-RADS Classification Distribution</h3>
                                 <div className="h-80">
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart
@@ -204,9 +190,9 @@ export default function Dashboard() {
                         </div>
 
                         {/* BI-RADS Pie Chart */}
-                        <div className="bg-white overflow-hidden shadow rounded-lg">
-                            <div className="px-4 py-5 sm:p-6">
-                                <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">BI-RADS Distribution (%)</h3>
+                        <div className="bg-white overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                            <div className="px-5 py-5">
+                                <h3 className="text-base font-semibold text-slate-900 mb-4">BI-RADS Distribution (%)</h3>
                                 <div className="h-80">
                                     <ResponsiveContainer width="100%" height="100%">
                                         <PieChart>
@@ -234,9 +220,9 @@ export default function Dashboard() {
                         </div>
 
                         {/* Model Performance Metrics */}
-                        <div className="bg-white overflow-hidden shadow rounded-lg">
-                            <div className="px-4 py-5 sm:p-6">
-                                <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">Model Performance Metrics</h3>
+                        <div className="bg-white overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                            <div className="px-5 py-5">
+                                <h3 className="text-base font-semibold text-slate-900 mb-4">Model Performance Metrics</h3>
                                 <div className="h-80">
                                     <ResponsiveContainer width="100%" height="100%">
                                         <BarChart
@@ -256,14 +242,14 @@ export default function Dashboard() {
                         </div>
 
                         {/* About the Platform */}
-                        <div className="bg-white overflow-hidden shadow rounded-lg">
-                            <div className="px-4 py-5 sm:p-6">
-                                <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">About MammoAnnotate Pro</h3>
-                                <div className="prose max-w-none">
+                        <div className="bg-white overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                            <div className="px-5 py-5">
+                                <h3 className="text-base font-semibold text-slate-900 mb-4">About MammoAnnotate Pro</h3>
+                                <div className="prose prose-sm prose-slate max-w-none">
                                     <p>
                                         MammoAnnotate Pro is an advanced breast cancer detection platform that uses deep learning algorithms to assist radiologists in identifying and classifying potential lesions in mammographic images.
                                     </p>
-                                    <h4 className="font-medium text-gray-900 mt-4">Key Features:</h4>
+                                    <h4 className="font-medium text-slate-900 mt-4">Key Features:</h4>
                                     <ul className="list-disc pl-5 mt-2">
                                         <li>AI-powered lesion segmentation and classification</li>
                                         <li>BI-RADS categorization support</li>
@@ -271,7 +257,7 @@ export default function Dashboard() {
                                         <li>Interactive annotation tools</li>
                                         <li>Secure cloud storage for mammographic images</li>
                                     </ul>
-                                    <h4 className="font-medium text-gray-900 mt-4">Model Information:</h4>
+                                    <h4 className="font-medium text-slate-900 mt-4">Model Information:</h4>
                                     <p>
                                         The platform utilizes a state-of-the-art convolutional neural network trained on over 10,000 mammographic images. The model has been validated through extensive clinical trials and provides decision support to enhance radiologists' diagnostic capabilities.
                                     </p>
@@ -279,7 +265,6 @@ export default function Dashboard() {
                             </div>
                         </div>
                     </div>
-                </div>
             </div>
         </Layout>
     );

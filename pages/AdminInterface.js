@@ -28,7 +28,7 @@ import {
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from 'recharts';
 import { useAuth } from '../context/AuthContext';
 // Define the base URL for your FastAPI backend
-const API_URL = 'https://breastdetect-back.onrender.com/api';
+const API_URL = `${process.env.NEXT_PUBLIC_API_URL}/api`;
 
 const AdminInterface = () => {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -165,7 +165,7 @@ const AdminInterface = () => {
 
   const StatCard = ({ title, value, icon: Icon, trend, color = "blue", subtitle, isLoading = false }) => {
     const colorVariants = {
-      blue: { bg: 'bg-blue-50', text: 'text-blue-600', icon: 'text-blue-500', border: 'border-blue-100' },
+      blue: { bg: 'bg-indigo-50', text: 'text-indigo-600', icon: 'text-indigo-500', border: 'border-indigo-100' },
       green: { bg: 'bg-emerald-50', text: 'text-emerald-600', icon: 'text-emerald-500', border: 'border-emerald-100' },
       purple: { bg: 'bg-purple-50', text: 'text-purple-600', icon: 'text-purple-500', border: 'border-purple-100' },
       orange: { bg: 'bg-orange-50', text: 'text-orange-600', icon: 'text-orange-500', border: 'border-orange-100' },
@@ -179,7 +179,7 @@ const AdminInterface = () => {
         <div className="flex items-start justify-between">
           <div className="flex-1">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-sm font-medium text-gray-600">{title}</p>
+              <p className="text-sm font-medium text-slate-600">{title}</p>
               <div className={`p-2 rounded-lg ${variant.bg}`}>
                 <Icon className={`w-5 h-5 ${variant.icon}`} />
               </div>
@@ -187,18 +187,18 @@ const AdminInterface = () => {
 
             {isLoading ? (
               <div className="animate-pulse">
-                <div className="h-8 bg-gray-200 rounded w-20 mb-1"></div>
-                <div className="h-4 bg-gray-200 rounded w-16"></div>
+                <div className="h-8 bg-slate-200 rounded w-20 mb-1"></div>
+                <div className="h-4 bg-slate-200 rounded w-16"></div>
               </div>
             ) : (
               <>
                 <p className={`text-3xl font-bold ${variant.text} mb-1`}>{value}</p>
-                {subtitle && <p className="text-xs text-gray-500">{subtitle}</p>}
+                {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
                 {trend !== undefined && (
                   <div className={`flex items-center text-sm mt-2 ${trend > 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                     {trend > 0 ? <ArrowUpRight className="w-4 h-4 mr-1" /> : <ArrowDownRight className="w-4 h-4 mr-1" />}
                     <span className="font-medium">{Math.abs(trend)}%</span>
-                    <span className="text-gray-500 ml-1">vs last month</span>
+                    <span className="text-slate-500 ml-1">vs last month</span>
                   </div>
                 )}
               </>
@@ -211,8 +211,8 @@ const AdminInterface = () => {
 
   const QuickActionButton = ({ icon: Icon, label, onClick, variant = "primary" }) => {
     const variants = {
-      primary: "bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white",
-      secondary: "bg-white hover:bg-gray-50 text-gray-700 border border-gray-300",
+      primary: "bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white",
+      secondary: "bg-white hover:bg-slate-50 text-slate-700 border border-slate-300",
       success: "bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white",
     };
 
@@ -236,10 +236,10 @@ const AdminInterface = () => {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 backdrop-blur">
         <div className="bg-white rounded-xl shadow-lg max-w-md w-full p-6">
-          <h3 className="text-xl font-bold mb-4 text-gray-900">
+          <h3 className="text-xl font-bold mb-4 text-slate-900">
             {isDisabled ? 'Activate User' : 'Deactivate User'}
           </h3>
-          <p className="text-gray-600 mb-6">
+          <p className="text-slate-600 mb-6">
             Are you sure you want to {isDisabled ? 'activate' : 'deactivate'} {selectedUser.name}?
             {!isDisabled && " This will prevent them from accessing the system."}
           </p>
@@ -249,7 +249,7 @@ const AdminInterface = () => {
                 setShowConfirmModal(false);
                 setSelectedUser(null);
               }}
-              className="px-4 py-2 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+              className="px-4 py-2 text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
             >
               Cancel
             </button>
@@ -273,11 +273,11 @@ const AdminInterface = () => {
       {/* Header Section */}
       <div className="flex justify-between items-start">
         <div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">Dashboard Overview</h2>
-          <p className="text-gray-600">Monitor your medical imaging annotation platform performance</p>
+          <h2 className="text-3xl font-bold text-slate-900 mb-2">Dashboard Overview</h2>
+          <p className="text-slate-600">Monitor your medical imaging annotation platform performance</p>
         </div>
         <div className="flex items-center space-x-3">
-          <button className="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+          <button className="p-2 text-slate-400 hover:text-slate-600 transition-colors">
             <RefreshCw className="w-5 h-5" />
           </button>
 
@@ -342,10 +342,10 @@ const AdminInterface = () => {
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
         {/* BI-RADS Distribution */}
         <div className="xl:col-span-1">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+          <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-semibold text-gray-900">BI-RADS Distribution</h3>
-              <button className="text-gray-400 hover:text-gray-600">
+              <h3 className="text-lg font-semibold text-slate-900">BI-RADS Distribution</h3>
+              <button className="text-slate-400 hover:text-slate-600">
                 <MoreVertical className="w-5 h-5" />
               </button>
             </div>
@@ -371,8 +371,8 @@ const AdminInterface = () => {
               {biradsDistribution.map((item, index) => (
                 <div key={index} className="flex items-center text-sm">
                   <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: item.color }}></div>
-                  <span className="text-gray-600 font-medium">{item.name}</span>
-                  <span className="ml-auto text-gray-900 font-semibold">{item.value}</span>
+                  <span className="text-slate-600 font-medium">{item.name}</span>
+                  <span className="ml-auto text-slate-900 font-semibold">{item.value}</span>
                 </div>
               ))}
             </div>
@@ -381,11 +381,11 @@ const AdminInterface = () => {
 
         {/* Performance Trends */}
         <div className="xl:col-span-2">
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+          <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-6">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-semibold text-gray-900">Performance Trends</h3>
+              <h3 className="text-lg font-semibold text-slate-900">Performance Trends</h3>
               <div className="flex items-center space-x-2">
-                <select className="text-sm border border-gray-300 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <select className="text-sm border border-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
                   <option>Last 6 months</option>
                   <option>Last year</option>
                 </select>
@@ -421,65 +421,65 @@ const AdminInterface = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">User Management</h2>
-          <p className="text-gray-600">Manage radiologists and annotation specialists</p>
+          <h2 className="text-3xl font-bold text-slate-900 mb-2">User Management</h2>
+          <p className="text-slate-600">Manage radiologists and annotation specialists</p>
         </div>
         <QuickActionButton icon={Users} label="Add New User" variant="primary" />
       </div>
 
       {/* Search and Filter */}
-      <div className="bg-white rounded-xl border border-gray-100 p-4">
+      <div className="bg-white rounded-xl border border-slate-100 p-4">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
             <input
               type="text"
               placeholder="Search users by name or email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
             />
           </div>
           <div className="relative">
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2.5 pr-10 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="appearance-none bg-white border border-slate-300 rounded-lg px-4 py-2.5 pr-10 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
               <option value="all">All Status</option>
               <option value="active">Active</option>
               <option value="inactive">Inactive</option>
             </select>
-            <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4 pointer-events-none" />
           </div>
         </div>
       </div>
 
       {/* Users Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+          <table className="min-w-full divide-y divide-slate-200">
+            <thead className="bg-slate-50">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">User</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Role</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Annotations</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Accuracy</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">User</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Role</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Annotations</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Accuracy</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-white divide-y divide-slate-200">
               {users.map((user) => (
-                <tr key={user.id} className="hover:bg-gray-50 transition-colors">
+                <tr key={user.id} className="hover:bg-slate-50 transition-colors">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-sm">
+                      <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center shadow-sm">
                         <span className="text-white font-semibold text-sm">{user.name.charAt(0)}</span>
                       </div>
                       <div className="ml-4">
-                        <div className="text-sm font-semibold text-gray-900">{user.name}</div>
-                        <div className="text-sm text-gray-500">{user.email}</div>
+                        <div className="text-sm font-semibold text-slate-900">{user.name}</div>
+                        <div className="text-sm text-slate-500">{user.email}</div>
                       </div>
                     </div>
                   </td>
@@ -500,13 +500,13 @@ const AdminInterface = () => {
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm font-semibold text-gray-900">{user.annotations}</div>
-                    <div className="text-xs text-gray-500">annotations</div>
+                    <div className="text-sm font-semibold text-slate-900">{user.annotations}</div>
+                    <div className="text-xs text-slate-500">annotations</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <div className="text-sm font-semibold text-gray-900">{user.accuracy}%</div>
-                      <div className="ml-2 w-16 bg-gray-200 rounded-full h-2">
+                      <div className="text-sm font-semibold text-slate-900">{user.accuracy}%</div>
+                      <div className="ml-2 w-16 bg-slate-200 rounded-full h-2">
                         <div
                           className="bg-emerald-500 h-2 rounded-full"
                           style={{ width: `${user.accuracy}%` }}
@@ -543,8 +543,8 @@ const AdminInterface = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">Annotation Management</h2>
-          <p className="text-gray-600">Monitor and manage medical image annotations</p>
+          <h2 className="text-3xl font-bold text-slate-900 mb-2">Annotation Management</h2>
+          <p className="text-slate-600">Monitor and manage medical image annotations</p>
         </div>
         <div className="flex items-center space-x-3">
           <QuickActionButton icon={Download} label="Export Data" variant="success" />
@@ -585,20 +585,20 @@ const AdminInterface = () => {
       </div>
 
       {/* Annotations Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-200">
+      <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <h3 className="text-lg font-semibold text-gray-900">Recent Annotations</h3>
+            <h3 className="text-lg font-semibold text-slate-900">Recent Annotations</h3>
             <div className="flex items-center space-x-3">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
                 <input
                   type="text"
                   placeholder="Search annotations..."
-                  className="pl-9 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="pl-9 pr-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
-              <button className="p-2 text-gray-400 hover:text-gray-600">
+              <button className="p-2 text-slate-400 hover:text-slate-600">
                 <Filter className="w-4 h-4" />
               </button>
             </div>
@@ -606,33 +606,33 @@ const AdminInterface = () => {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+          <table className="min-w-full divide-y divide-slate-200">
+            <thead className="bg-slate-50">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Image ID</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Annotator</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">BI-RADS</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Confidence</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Image ID</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Annotator</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">BI-RADS</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Confidence</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Date</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-white divide-y divide-slate-200">
               {annotations.map((annotation) => {
                 const birads = parseInt(annotation.birads_category, 10);
                 return (
-                  <tr key={annotation.id} className="hover:bg-gray-50 transition-colors">
+                  <tr key={annotation.id} className="hover:bg-slate-50 transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-semibold text-gray-900">{annotation.file_name}</div>
-                      <div className="text-xs text-gray-500">#{annotation.id}</div>
+                      <div className="text-sm font-semibold text-slate-900">{annotation.file_name}</div>
+                      <div className="text-xs text-slate-500">#{annotation.id}</div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
                         <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mr-3">
                           <span className="text-white text-xs font-semibold">{annotation.annotator.charAt(0)}</span>
                         </div>
-                        <span className="text-sm font-medium text-gray-900">{annotation.annotator}</span>
+                        <span className="text-sm font-medium text-slate-900">{annotation.annotator}</span>
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -646,7 +646,7 @@ const AdminInterface = () => {
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`inline-flex px-3 py-1 text-xs font-semibold rounded-full ${annotation.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' :
                         annotation.status === 'Pending' ? 'bg-yellow-100 text-yellow-800' :
-                          annotation.status === 'Under Review' ? 'bg-blue-100 text-blue-800' :
+                          annotation.status === 'Under Review' ? 'bg-indigo-100 text-indigo-800' :
                             'bg-red-100 text-red-800'
                         }`}>
                         {annotation.status}
@@ -654,24 +654,24 @@ const AdminInterface = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
-                        <span className="text-sm font-medium text-gray-900">{annotation.confidence?.toFixed(2) || 'N/A'}</span>
+                        <span className="text-sm font-medium text-slate-900">{annotation.confidence?.toFixed(2) || 'N/A'}</span>
                         {annotation.confidence && (
-                          <div className="ml-2 w-12 bg-gray-200 rounded-full h-1.5">
+                          <div className="ml-2 w-12 bg-slate-200 rounded-full h-1.5">
                             <div
-                              className="bg-blue-500 h-1.5 rounded-full"
+                              className="bg-indigo-500 h-1.5 rounded-full"
                               style={{ width: `${annotation.confidence * 100}%` }}
                             ></div>
                           </div>
                         )}
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
                       {new Date(annotation.annotation_date).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center space-x-2">
                         <button
-                          className="p-1.5 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded"
+                          className="p-1.5 text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded"
                           onClick={() => handleReviewClick(annotation)}
                         >
                           <Eye className="w-4 h-4" />
@@ -698,31 +698,31 @@ const AdminInterface = () => {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h2 className="text-3xl font-bold text-gray-900 mb-2">Quality Control</h2>
-        <p className="text-gray-600">Monitor annotation quality and consistency metrics</p>
+        <h2 className="text-3xl font-bold text-slate-900 mb-2">Quality Control</h2>
+        <p className="text-slate-600">Monitor annotation quality and consistency metrics</p>
       </div>
 
       {/* Quality Metrics */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl border border-blue-200 p-6">
+        <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-xl border border-indigo-200 p-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-blue-900">Inter-Observer Agreement</h3>
-            <div className="p-2 bg-blue-200 rounded-lg">
-              <BarChart3 className="w-5 h-5 text-blue-600" />
+            <h3 className="text-lg font-semibold text-indigo-900">Inter-Observer Agreement</h3>
+            <div className="p-2 bg-indigo-200 rounded-lg">
+              <BarChart3 className="w-5 h-5 text-indigo-600" />
             </div>
           </div>
           <div className="space-y-4">
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-blue-700">Cohen's Kappa</span>
-              <span className="text-xl font-bold text-blue-900">{qualityMetrics?.inter_observer_agreement?.cohens_kappa || 'N/A'}</span>
+              <span className="text-sm font-medium text-indigo-700">Cohen's Kappa</span>
+              <span className="text-xl font-bold text-indigo-900">{qualityMetrics?.inter_observer_agreement?.cohens_kappa || 'N/A'}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-blue-700">Fleiss' Kappa</span>
-              <span className="text-xl font-bold text-blue-900">{qualityMetrics?.inter_observer_agreement?.fleiss_kappa || 'N/A'}</span>
+              <span className="text-sm font-medium text-indigo-700">Fleiss' Kappa</span>
+              <span className="text-xl font-bold text-indigo-900">{qualityMetrics?.inter_observer_agreement?.fleiss_kappa || 'N/A'}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-blue-700">Pearson Correlation</span>
-              <span className="text-xl font-bold text-blue-900">{qualityMetrics?.inter_observer_agreement?.pearson_correlation || 'N/A'}</span>
+              <span className="text-sm font-medium text-indigo-700">Pearson Correlation</span>
+              <span className="text-xl font-bold text-indigo-900">{qualityMetrics?.inter_observer_agreement?.pearson_correlation || 'N/A'}</span>
             </div>
           </div>
         </div>
@@ -775,42 +775,42 @@ const AdminInterface = () => {
       </div>
 
       {/* Flagged Annotations */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100">
-        <div className="px-6 py-4 border-b border-gray-200">
+      <div className="bg-white rounded-xl shadow-sm border border-slate-100">
+        <div className="px-6 py-4 border-b border-slate-200">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-gray-900">Flagged Annotations Requiring Review</h3>
+            <h3 className="text-lg font-semibold text-slate-900">Flagged Annotations Requiring Review</h3>
             <span className="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-1 rounded-full">
               {flaggedAnnotations.length} items
             </span>
           </div>
         </div>
         <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+          <table className="min-w-full divide-y divide-slate-200">
+            <thead className="bg-slate-50">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Image</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Issue</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Annotator</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Priority</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Date</th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Image</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Issue</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Annotator</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Priority</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Date</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-white divide-y divide-slate-200">
               {flaggedAnnotations.map(ann => (
-                <tr key={ann.id} className="hover:bg-gray-50 transition-colors">
+                <tr key={ann.id} className="hover:bg-slate-50 transition-colors">
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm font-semibold text-gray-900">{ann.image_id}</div>
+                    <div className="text-sm font-semibold text-slate-900">{ann.image_id}</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-900">{ann.issue}</div>
+                    <div className="text-sm text-slate-900">{ann.issue}</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
                       <div className="w-8 h-8 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center mr-3">
                         <span className="text-white text-xs font-semibold">{ann.annotator.charAt(0)}</span>
                       </div>
-                      <span className="text-sm font-medium text-gray-900">{ann.annotator}</span>
+                      <span className="text-sm font-medium text-slate-900">{ann.annotator}</span>
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
@@ -819,10 +819,10 @@ const AdminInterface = () => {
                       {ann.priority}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{ann.date}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{ann.date}</td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center space-x-2">
-                      <button className="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-blue-700 transition-colors">
+                      <button className="bg-indigo-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-indigo-700 transition-colors">
                         Review
                       </button>
                       <button className="bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-medium hover:bg-emerald-700 transition-colors">
@@ -844,8 +844,8 @@ const AdminInterface = () => {
       return (
         <div className="flex items-center justify-center p-20">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading data...</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto mb-4"></div>
+            <p className="text-slate-600">Loading data...</p>
           </div>
         </div>
       );
@@ -892,32 +892,32 @@ const AdminInterface = () => {
       {showReviewModal && selectedAnnotation && (
         <div className="fixed inset-0 z-50 flex items-center justify-center  bg-opacity-40 backdrop-blur">        <div className="bg-white rounded-xl shadow-lg max-w-lg w-full p-8 relative">
           <button
-            className="absolute top-3 right-3 text-gray-400 hover:text-gray-700"
+            className="absolute top-3 right-3 text-slate-400 hover:text-slate-700"
             onClick={closeReviewModal}
           >
             <XCircle className="w-6 h-6" />
           </button>
-          <h3 className="text-xl font-bold mb-4 text-gray-900">Review Annotation</h3>
+          <h3 className="text-xl font-bold mb-4 text-slate-900">Review Annotation</h3>
           <div className="space-y-3">
             <div>
-              <span className="font-semibold text-gray-700">File Name:</span> {selectedAnnotation.file_name}
+              <span className="font-semibold text-slate-700">File Name:</span> {selectedAnnotation.file_name}
             </div>
             <div>
-              <span className="font-semibold text-gray-700">Annotator:</span> {selectedAnnotation.annotator}
+              <span className="font-semibold text-slate-700">Annotator:</span> {selectedAnnotation.annotator}
             </div>
             <div>
-              <span className="font-semibold text-gray-700">BI-RADS:</span> {selectedAnnotation.birads_category}
+              <span className="font-semibold text-slate-700">BI-RADS:</span> {selectedAnnotation.birads_category}
             </div>
             <div>
-              <span className="font-semibold text-gray-700">Lesion Type:</span> {selectedAnnotation.lesion_type}
+              <span className="font-semibold text-slate-700">Lesion Type:</span> {selectedAnnotation.lesion_type}
             </div>
             <div>
-              <span className="font-semibold text-gray-700">Date:</span> {new Date(selectedAnnotation.annotation_date).toLocaleString()}
+              <span className="font-semibold text-slate-700">Date:</span> {new Date(selectedAnnotation.annotation_date).toLocaleString()}
             </div>
             <div className="flex flex-col md:flex-row gap-4 mt-4">
               {/* Original Image */}
               <div className="flex-1">
-                <div className="font-semibold text-gray-700 mb-1">Original Image</div>
+                <div className="font-semibold text-slate-700 mb-1">Original Image</div>
                 {selectedAnnotation.image_path ? (
                   <img
                     src={selectedAnnotation.image_path}
@@ -925,12 +925,12 @@ const AdminInterface = () => {
                     className="w-full bg-black max-h-48 object-contain border rounded-lg"
                   />
                 ) : (
-                  <div className="text-gray-400 italic">No image available</div>
+                  <div className="text-slate-400 italic">No image available</div>
                 )}
               </div>
               {/* Annotated Image */}
               <div className="flex-1">
-                <div className="font-semibold text-gray-700 mb-1">Annotated Image</div>
+                <div className="font-semibold text-slate-700 mb-1">Annotated Image</div>
                 {selectedAnnotation.annotation_base64 ? (
                   <img
                     src={
@@ -942,12 +942,12 @@ const AdminInterface = () => {
                     className="w-full max-h-48 bg-black object-contain border rounded-lg"
                   />
                 ) : (
-                  <div className="text-gray-400 italic">No annotation available</div>
+                  <div className="text-slate-400 italic">No annotation available</div>
                 )}
               </div>
             </div>
             <div>
-              <span className="font-semibold text-gray-700">Notes:</span> {selectedAnnotation.notes || 'None'}
+              <span className="font-semibold text-slate-700">Notes:</span> {selectedAnnotation.notes || 'None'}
             </div>
           </div>
           <div className="flex justify-end space-x-3 mt-6">
@@ -965,9 +965,9 @@ const AdminInterface = () => {
         </div>
         </div>
       )}
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
         {/* Header */}
-        <header className="bg-white shadow-sm border-b border-gray-200">
+        <header className="bg-white shadow-sm border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-center py-4">
               <div className="flex items-center">
@@ -976,7 +976,7 @@ const AdminInterface = () => {
                   className="h-12 w-28 "
                   alt="MammoAnnotate Pro"
                 />
-                <span className="ml-2 text-sm text-gray-500 font-medium">Admin Panel</span>
+                <span className="ml-2 text-sm text-slate-500 font-medium">Admin Panel</span>
               </div>
               <div className="flex items-center space-x-2">
                 <button
@@ -999,14 +999,14 @@ const AdminInterface = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Navigation Tabs */}
           <div className="mb-8">
-            <nav className="flex space-x-1 bg-white rounded-xl p-1 shadow-sm border border-gray-200">
+            <nav className="flex space-x-1 bg-white rounded-xl p-1 shadow-sm border border-slate-200">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center px-4 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${activeTab === tab.id
-                    ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-sm'
-                    : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                    ? 'bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
                 >
                   <tab.icon className="w-4 h-4 mr-2" />

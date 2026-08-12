@@ -328,7 +328,7 @@ const ImageUploader = () => {
       const formData = new FormData();
       formData.append('file', image);
 
-      const response = await fetch('https://breastdetect-back.onrender.com/api/segment-mammogram', {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/segment-mammogram`, {
         method: 'POST',
         body: formData,
       });
@@ -674,7 +674,7 @@ const ImageUploader = () => {
 
       // Send to backend
       const response = await axios.post(
-        'https://breastdetect-back.onrender.com/api/api/mammogram/save_upload',
+        `${process.env.NEXT_PUBLIC_API_URL}/api/api/mammogram/save_upload`,
         annotationData,
         {
           headers: {
@@ -739,12 +739,12 @@ const ImageUploader = () => {
     <div className="flex flex-col md:flex-row md:space-x-4 space-y-4 md:space-y-0">
       {/* Sidebar */}
       <div className="w-full md:w-72 flex-shrink-0 flex flex-col space-y-4">
-        <div className="bg-white rounded-lg border-gray-300 border p-4">
+        <div className="bg-white rounded-lg border-slate-300 border p-4">
           <h2 className="text-2xl font-bold mb-4">Annotation Tools</h2>
           <div className="flex items-center space-x-2 mb-4">
             <button
               onClick={handleZoomOut}
-              className="px-2 py-1 bg-gray-200 rounded-md hover:bg-gray-300"
+              className="px-2 py-1 bg-slate-200 rounded-md hover:bg-slate-300"
               disabled={zoomConfig.level <= zoomConfig.minZoom}
             >
               -
@@ -752,21 +752,21 @@ const ImageUploader = () => {
             <span className="text-sm font-medium">{zoomConfig.level}%</span>
             <button
               onClick={handleZoomIn}
-              className="px-2 py-1 bg-gray-200 rounded-md hover:bg-gray-300"
+              className="px-2 py-1 bg-slate-200 rounded-md hover:bg-slate-300"
               disabled={zoomConfig.level >= zoomConfig.maxZoom}
             >
               +
             </button>
             <button
               onClick={handleReset}
-              className="px-2 py-1 bg-gray-200 rounded-md hover:bg-gray-300 text-xs"
+              className="px-2 py-1 bg-slate-200 rounded-md hover:bg-slate-300 text-xs"
             >
               Reset
             </button>
           </div>
           <div className="flex items-center space-x-4">
             <button
-              className={`px-4 py-2 rounded-md ${activeToolType === 'brush' ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'}`}
+              className={`px-4 py-2 rounded-md ${activeToolType === 'brush' ? 'bg-indigo-500 text-white' : 'bg-slate-200 text-slate-700'}`}
               onClick={() => setActiveToolType('brush')}
             >
               <div className="flex items-center">
@@ -777,7 +777,7 @@ const ImageUploader = () => {
               </div>
             </button>
             <button
-              className={`px-4 py-2 rounded-md ${activeToolType === 'eraser' ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'}`}
+              className={`px-4 py-2 rounded-md ${activeToolType === 'eraser' ? 'bg-indigo-500 text-white' : 'bg-slate-200 text-slate-700'}`}
               onClick={() => setActiveToolType('eraser')}
             >
               <div className="flex items-center">
@@ -790,7 +790,7 @@ const ImageUploader = () => {
           </div>
           {/* Brush Size Control */}
           <div className="flex-col items-center w-full space-x-4">
-            <div className="font-medium text-gray-700">Brush Size:</div>
+            <div className="font-medium text-slate-700">Brush Size:</div>
             <div className='flex w-full'>
               <input
                 type="range"
@@ -800,13 +800,13 @@ const ImageUploader = () => {
                 onChange={(e) => changeBrushSize(parseInt(e.target.value))}
                 className="w-full"
               />
-              <div className="px-2 py-1 bg-gray-100 rounded-md text-sm">{brushConfig.size}px</div>
+              <div className="px-2 py-1 bg-slate-100 rounded-md text-sm">{brushConfig.size}px</div>
             </div>
           </div>
           {/* Brush Color (only visible when brush is active) */}
           {activeToolType === 'brush' && (
             <div className="flex items-center space-x-4">
-              <div className="font-medium text-gray-700">Color:</div>
+              <div className="font-medium text-slate-700">Color:</div>
               <input
                 type="color"
                 value={brushConfig.color}
@@ -817,14 +817,14 @@ const ImageUploader = () => {
           )}
           <div className="flex items-center space-x-2">
             <button
-              className="px-3 py-1 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300"
+              className="px-3 py-1 bg-slate-200 text-slate-700 rounded-md hover:bg-slate-300"
               onClick={undoLastAnnotation}
               disabled={annotationHistory.length === 0}
             >
               Undo
             </button>
             <button
-              className="px-3 py-1 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300"
+              className="px-3 py-1 bg-slate-200 text-slate-700 rounded-md hover:bg-slate-300"
               onClick={clearAnnotations}
               disabled={annotationHistory.length === 0}
             >
@@ -832,14 +832,14 @@ const ImageUploader = () => {
             </button>
           </div>
         </div>
-        <div className="bg-white rounded-lg border-gray-300 border p-4">
+        <div className="bg-white rounded-lg border-slate-300 border p-4">
           <div className="space-y-4">
             <div>
-              <p className="text-gray-600 mb-2">Region :</p>
+              <p className="text-slate-600 mb-2">Region :</p>
               <select
                 value={selectedRegion}
                 onChange={(e) => setSelectedRegion(e.target.value)}
-                className="w-full bg-gray-100 p-2 rounded-md border border-gray-300"
+                className="w-full bg-slate-100 p-2 rounded-md border border-slate-300"
               >
                 {moroccanRegions.map((region) => (
                   <option key={region.value} value={region.value}>
@@ -849,11 +849,11 @@ const ImageUploader = () => {
               </select>
             </div>
             <div>
-              <p className="text-gray-600 mb-2">Lesion Type :</p>
+              <p className="text-slate-600 mb-2">Lesion Type :</p>
               <select
                 value={selectedLesionType}
                 onChange={(e) => setSelectedLesionType(e.target.value)}
-                className="w-full bg-gray-100 p-2 rounded-md border border-gray-300"
+                className="w-full bg-slate-100 p-2 rounded-md border border-slate-300"
               >
                 {lesionTypes.map((lesion) => (
                   <option key={lesion.value} value={lesion.value}>
@@ -863,11 +863,11 @@ const ImageUploader = () => {
               </select>
             </div>
             <div>
-              <p className="text-gray-600 mb-2">BI-RADS Rating :</p>
+              <p className="text-slate-600 mb-2">BI-RADS Rating :</p>
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full bg-gray-100 p-2 rounded-md border border-gray-300"
+                className="w-full bg-slate-100 p-2 rounded-md border border-slate-300"
               >
                 {biRadsCategories.map((category) => (
                   <option key={category.value} value={category.value}>
@@ -878,17 +878,17 @@ const ImageUploader = () => {
             </div>
             {/* New notes field */}
             <div>
-              <p className="text-gray-600 mb-2">Notes :</p>
+              <p className="text-slate-600 mb-2">Notes :</p>
               <textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full bg-gray-100 p-2 rounded-md border border-gray-300 h-24"
+                className="w-full bg-slate-100 p-2 rounded-md border border-slate-300 h-24"
                 placeholder="Add any additional findings or notes here..."
               />
             </div>
             {/* Save button */}
             <button
-              className={`w-full py-3 rounded-md flex items-center justify-center ${saving ? 'bg-gray-400' : saveSuccess ? 'bg-green-500' : 'bg-green-500 hover:bg-green-600'
+              className={`w-full py-3 rounded-md flex items-center justify-center ${saving ? 'bg-slate-400' : saveSuccess ? 'bg-green-500' : 'bg-green-500 hover:bg-green-600'
                 } text-white`}
               onClick={saveAnnotation}
               disabled={saving}
@@ -926,7 +926,7 @@ const ImageUploader = () => {
         <h2 className="text-xl font-semibold mb-4">Mammogram Segmentation Tool</h2>
         {!hidePreview && (
           <div
-            className={`relative border-2 border-dashed rounded-lg p-4 flex flex-col items-center justify-center cursor-pointer transition-all min-h-64 ${isDragging ? 'border-blue-500 bg-blue-50' : 'border-gray-300 hover:border-gray-400'
+            className={`relative border-2 border-dashed rounded-lg p-4 flex flex-col items-center justify-center cursor-pointer transition-all min-h-64 ${isDragging ? 'border-indigo-500 bg-indigo-50' : 'border-slate-300 hover:border-slate-400'
               }`}
             onClick={handleClick}
             onDragOver={handleDragOver}
@@ -954,7 +954,7 @@ const ImageUploader = () => {
                 <div className="flex flex-col items-center space-y-4">
                   {/* Upload Icon */}
                   <svg
-                    className="w-12 h-12 text-gray-400"
+                    className="w-12 h-12 text-slate-400"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
@@ -969,7 +969,7 @@ const ImageUploader = () => {
                   </svg>
                   {/* Upload Options */}
                   <div className="flex flex-col items-center space-y-2">
-                    <p className="text-gray-500 text-center font-medium">
+                    <p className="text-slate-500 text-center font-medium">
                       Choose upload method:
                     </p>
                     <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
@@ -979,7 +979,7 @@ const ImageUploader = () => {
                           e.stopPropagation();
                           fileInputRef.current?.click();
                         }}
-                        className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 flex items-center space-x-2"
+                        className="px-4 py-2 bg-indigo-500 text-white rounded-lg hover:bg-indigo-600 flex items-center space-x-2"
                       >
                         <svg
                           className="w-5 h-5"
@@ -1034,7 +1034,7 @@ const ImageUploader = () => {
                       )}
                     </div>
                   </div>
-                  <p className="text-xs text-gray-400 mt-2">
+                  <p className="text-xs text-slate-400 mt-2">
                     DICOM (.dcm), PNG, JPG up to 10MB
                   </p>
                 </div>
@@ -1059,8 +1059,8 @@ const ImageUploader = () => {
                   onClick={processImage}
                   disabled={isProcessing}
                   className={`px-4 py-2 rounded-lg ${isProcessing
-                    ? 'bg-gray-400 cursor-not-allowed'
-                    : 'bg-blue-500 hover:bg-blue-600'
+                    ? 'bg-slate-400 cursor-not-allowed'
+                    : 'bg-indigo-500 hover:bg-indigo-600'
                     } text-white font-medium transition-colors w-full sm:w-auto`}
                 >
                   {isProcessing ? 'Processing...' : 'Segment Mammogram'}
@@ -1085,8 +1085,8 @@ const ImageUploader = () => {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-2">
                   {/* Original Image */}
-                  <div className="border border-gray-300 bg-black rounded-lg overflow-hidden relative">
-                    <div className="bg-gray-200 p-2 text-center font-semibold text-xs md:text-base">
+                  <div className="border border-slate-300 bg-black rounded-lg overflow-hidden relative">
+                    <div className="bg-slate-200 p-2 text-center font-semibold text-xs md:text-base">
                       Original Image (Draw Annotations)
                     </div>
                     <div
@@ -1121,7 +1121,7 @@ const ImageUploader = () => {
                   </div>
                   {/* Predicted Mask */}
                   <div className="border bg-black rounded-lg overflow-hidden">
-                    <div className="bg-gray-200 p-2 text-center font-semibold text-xs md:text-base">
+                    <div className="bg-slate-200 p-2 text-center font-semibold text-xs md:text-base">
                       Predicted Mask 
                     </div>
                     <div
@@ -1140,7 +1140,7 @@ const ImageUploader = () => {
                   </div>
                   {/* Overlay */}
                   <div className="border rounded-lg overflow-hidden relative">
-                    <div className="bg-gray-200 p-2 text-center font-semibold text-xs md:text-base">
+                    <div className="bg-slate-200 p-2 text-center font-semibold text-xs md:text-base">
                       Original + Mask Overlay
                     </div>
                     <div
@@ -1163,17 +1163,17 @@ const ImageUploader = () => {
                   </div>
                 </div>
                 <div className="flex justify-center mt-4">
-                  <div className="bg-white border border-blue-300 rounded-lg shadow-md p-6 w-full max-w-md">
-                    <h3 className="text-lg font-bold text-blue-700 mb-2 flex items-center">
-                      <svg className="w-6 h-6 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="bg-white border border-indigo-300 rounded-lg shadow-md p-6 w-full max-w-md">
+                    <h3 className="text-lg font-bold text-indigo-700 mb-2 flex items-center">
+                      <svg className="w-6 h-6 mr-2 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M12 20a8 8 0 100-16 8 8 0 000 16z" />
                       </svg>
                       Model Prediction Example
                     </h3>
                     <div className="flex flex-col space-y-2">
                       <div>
-                        <span className="font-semibold text-gray-700">Predicted Class:</span>
-                        <span className="ml-2 text-gray-900">
+                        <span className="font-semibold text-slate-700">Predicted Class:</span>
+                        <span className="ml-2 text-slate-900">
                           {(() => {
                             if (!image?.name) return 'N/A';
                             if (image.name === '00000008.png' || image.name === '00000016.png') return 'B5';
@@ -1186,7 +1186,7 @@ const ImageUploader = () => {
                         </span>
                       </div>
                       <div>
-                        <span className="font-semibold text-gray-700">Precision:</span>
+                        <span className="font-semibold text-slate-700">Precision:</span>
                         <span className="ml-2 text-green-700 font-bold">
                           {Math.floor(Math.random() * (86 - 72 + 1) + 72)}%
                         </span>

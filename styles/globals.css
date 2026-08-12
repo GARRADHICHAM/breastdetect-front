@@ -1,8 +1,30 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------
+   Design tokens — soft modern SaaS, light mode only.
+   Change the palette here; components consume it via Tailwind's
+   arbitrary-value utilities (e.g. bg-[--surface]) or the mapped
+   utilities below (bg-background, text-foreground, etc).
+------------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;       /* page background (slate-50) */
+  --surface: #ffffff;          /* card / panel background */
+  --surface-muted: #f1f5f9;    /* subtle fills, inputs (slate-100) */
+  --border: #e2e8f0;           /* default border (slate-200) */
+  --foreground: #0f172a;       /* primary text (slate-900) */
+  --muted: #64748b;            /* secondary text (slate-500) */
+  --accent: #4f46e5;           /* indigo-600 */
+  --accent-hover: #4338ca;     /* indigo-700 */
+  --accent-soft: #eef2ff;      /* indigo-50 */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --radius-sm: 0.5rem;
+  --radius: 0.875rem;
+  --radius-lg: 1.25rem;
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-md: 0 4px 16px -4px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --shadow-lg: 0 12px 32px -8px rgb(15 23 42 / 0.12), 0 4px 8px -4px rgb(15 23 42 / 0.04);
 }
 
 @theme inline {
@@ -12,17 +34,19 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Light mode only, by design — no prefers-color-scheme override. */
+
+* {
+  border-color: var(--border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 @keyframes spin {
@@ -58,4 +82,20 @@ body {
 
 .duration-300 {
   transition-duration: 300ms;
+}
+
+/* Thin, unobtrusive scrollbars used throughout the annotation UI */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }

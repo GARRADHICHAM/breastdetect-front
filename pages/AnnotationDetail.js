@@ -73,7 +73,7 @@ const AnnotationDetail = () => {
     const fetchAnnotationDetail = async () => {
         try {
             setLoading(true);
-            const response = await axios.get(`https://breastdetect-back.onrender.com/api/api/annotations/${id}`);
+            const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/api/annotations/${id}`);
             setAnnotation(response.data);
             setSelectedCategory(response.data.birads_category)
             setSelectedLesionType(response.data.lesion_type)
@@ -100,7 +100,7 @@ const AnnotationDetail = () => {
                 try {
                     setMaskLoading(true); // Start loading
                     // Use the new AWS path segmentation endpoint with query parameters
-                    const response = await fetch(`https://breastdetect-back.onrender.com/api/segment-from-aws-path?aws_path=${encodeURIComponent(annotation.image_path)}&return_format=image`, {
+                    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/segment-from-aws-path?aws_path=${encodeURIComponent(annotation.image_path)}&return_format=image`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -141,7 +141,7 @@ const AnnotationDetail = () => {
         try {
             setLoadingStats(true);
             setStatsError(null);
-            const response = await axios.get(`https://breastdetect-back.onrender.com/api/api/annotations/stats/image/${imageId}`);
+            const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/api/api/annotations/stats/image/${imageId}`);
             setImageStats(response.data);
         } catch (err) {
             console.error('Failed to fetch image statistics:', err);
@@ -180,7 +180,7 @@ const AnnotationDetail = () => {
 
             // Send update request
             const response = await axios.put(
-                `https://breastdetect-back.onrender.com/api/api/updateAnnotations/${id}`,
+                `${process.env.NEXT_PUBLIC_API_URL}/api/api/updateAnnotations/${id}`,
                 updatePayload
             );
 
@@ -216,21 +216,21 @@ const AnnotationDetail = () => {
     // Generate a color for chart based on category
     const getCategoryColor = (category) => {
         const colors = {
-            '0': '#9CA3AF', // gray-500
+            '0': '#9CA3AF', // slate-500
             '1': '#10B981', // green-500
             '2': '#34D399', // green-400
             '3': '#F59E0B', // yellow-500
             '4': '#F97316', // orange-500
             '5': '#EF4444', // red-500
             '6': '#DC2626', // red-600
-            'mass': '#3B82F6', // blue-500
+            'mass': '#3B82F6', // indigo-500
             'calcification': '#8B5CF6', // purple-500
             'architectural-distortion': '#EC4899', // pink-500
             'asymmetry': '#F97316', // orange-500
             'focal-asymmetry': '#F59E0B', // yellow-500
             'suspicious-lymph-node': '#EF4444', // red-500
             'skin-lesion': '#10B981', // green-500
-            'other': '#6B7280' // gray-500
+            'other': '#6B7280' // slate-500
         };
         return colors[category] || '#6B7280'; // Default to gray
     };
@@ -289,7 +289,7 @@ const AnnotationDetail = () => {
     // Get badge color for BI-RADS category
     const getBiRadsBadgeColor = (category) => {
         const colors = {
-            '0': 'bg-gray-500',
+            '0': 'bg-slate-500',
             '1': 'bg-green-500',
             '2': 'bg-green-400',
             '3': 'bg-yellow-500',
@@ -297,7 +297,7 @@ const AnnotationDetail = () => {
             '5': 'bg-red-500',
             '6': 'bg-red-600',
         };
-        return colors[category] || 'bg-blue-500';
+        return colors[category] || 'bg-indigo-500';
     };
 
     // Get lesion type display label
@@ -807,7 +807,7 @@ const AnnotationDetail = () => {
 
                     if (imageUrl) {
                         try {
-                            const proxyResponse = await fetch(`https://breastdetect-back.onrender.com/api/api/get-image-for-pdf`, {
+                            const proxyResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/api/get-image-for-pdf`, {
                                 method: 'POST',
                                 headers: {
                                     'Content-Type': 'application/json',
@@ -998,8 +998,8 @@ const AnnotationDetail = () => {
 
     if (loading) {
         return (
-            <div className="flex justify-center items-center min-h-screen bg-gray-50">
-                <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-blue-500"></div>
+            <div className="flex justify-center items-center min-h-screen bg-slate-50">
+                <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-indigo-500"></div>
             </div>
         );
     }
@@ -1010,7 +1010,7 @@ const AnnotationDetail = () => {
                 <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
                     <h2 className="text-xl font-bold mb-2">Error</h2>
                     <p>{error}</p>
-                    <button className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                    <button className="mt-4 px-4 py-2 bg-indigo-500 text-white rounded hover:bg-indigo-600">
                         Go Back
                     </button>
                 </div>
@@ -1027,7 +1027,7 @@ const AnnotationDetail = () => {
             <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
                 <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[95vh] overflow-hidden">
                     {/* Header */}
-                    <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-8 py-6">
+                    <div className="bg-gradient-to-r from-indigo-600 to-indigo-700 px-8 py-6">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center space-x-3">
                                 <div className="p-2 bg-white/20 rounded-lg">
@@ -1035,7 +1035,7 @@ const AnnotationDetail = () => {
                                 </div>
                                 <div>
                                     <h2 className="text-2xl font-bold text-white">Rapport d'Examen</h2>
-                                    <p className="text-blue-100 text-sm">Générer un rapport médical complet</p>
+                                    <p className="text-indigo-100 text-sm">Générer un rapport médical complet</p>
                                 </div>
                             </div>
                             <button
@@ -1053,13 +1053,13 @@ const AnnotationDetail = () => {
                             {/* Patient Information Section */}
                             <div>
                                 <div className="flex items-center space-x-2 mb-6">
-                                    <User className="w-5 h-5 text-blue-600" />
-                                    <h3 className="text-lg font-semibold text-gray-800">Informations Patient</h3>
-                                    <div className="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent"></div>
+                                    <User className="w-5 h-5 text-indigo-600" />
+                                    <h3 className="text-lg font-semibold text-slate-800">Informations Patient</h3>
+                                    <div className="flex-1 h-px bg-gradient-to-r from-indigo-200 to-transparent"></div>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                     <div className="md:col-span-2">
-                                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        <label className="block text-sm font-medium text-slate-700 mb-2">
                                             Nom complet du patient
                                         </label>
                                         <input
@@ -1068,11 +1068,11 @@ const AnnotationDetail = () => {
                                             value={reportData.patientName}
                                             onChange={handleReportDataChange}
                                             placeholder="Entrez le nom complet"
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all outline-none"
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all outline-none"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        <label className="block text-sm font-medium text-slate-700 mb-2">
                                             Âge
                                         </label>
                                         <input
@@ -1081,7 +1081,7 @@ const AnnotationDetail = () => {
                                             value={reportData.patientAge}
                                             onChange={handleReportDataChange}
                                             placeholder="0"
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all outline-none"
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all outline-none"
                                         />
                                     </div>
                                 </div>
@@ -1090,13 +1090,13 @@ const AnnotationDetail = () => {
                             {/* Examination Details Section */}
                             <div>
                                 <div className="flex items-center space-x-2 mb-6">
-                                    <Calendar className="w-5 h-5 text-blue-600" />
-                                    <h3 className="text-lg font-semibold text-gray-800">Détails de l'Examen</h3>
-                                    <div className="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent"></div>
+                                    <Calendar className="w-5 h-5 text-indigo-600" />
+                                    <h3 className="text-lg font-semibold text-slate-800">Détails de l'Examen</h3>
+                                    <div className="flex-1 h-px bg-gradient-to-r from-indigo-200 to-transparent"></div>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        <label className="block text-sm font-medium text-slate-700 mb-2">
                                             Date d'examen
                                         </label>
                                         <input
@@ -1104,11 +1104,11 @@ const AnnotationDetail = () => {
                                             name="examDate"
                                             value={reportData.examDate}
                                             onChange={handleReportDataChange}
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all outline-none"
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all outline-none"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                                        <label className="block text-sm font-medium text-slate-700 mb-2">
                                             Nom du médecin
                                         </label>
                                         <input
@@ -1117,7 +1117,7 @@ const AnnotationDetail = () => {
                                             value={reportData.doctorName}
                                             onChange={handleReportDataChange}
                                             placeholder="Dr. Nom du médecin"
-                                            className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all outline-none"
+                                            className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all outline-none"
                                         />
                                     </div>
                                 </div>
@@ -1126,12 +1126,12 @@ const AnnotationDetail = () => {
                             {/* Technical Information Section */}
                             <div>
                                 <div className="flex items-center space-x-2 mb-6">
-                                    <Stethoscope className="w-5 h-5 text-blue-600" />
-                                    <h3 className="text-lg font-semibold text-gray-800">Technique Employée</h3>
-                                    <div className="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent"></div>
+                                    <Stethoscope className="w-5 h-5 text-indigo-600" />
+                                    <h3 className="text-lg font-semibold text-slate-800">Technique Employée</h3>
+                                    <div className="flex-1 h-px bg-gradient-to-r from-indigo-200 to-transparent"></div>
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    <label className="block text-sm font-medium text-slate-700 mb-2">
                                         Description de la technique
                                     </label>
                                     <textarea
@@ -1140,7 +1140,7 @@ const AnnotationDetail = () => {
                                         onChange={handleReportDataChange}
                                         rows="3"
                                         placeholder="Décrivez la technique utilisée pour l'examen..."
-                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all outline-none resize-none"
+                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all outline-none resize-none"
                                     />
                                 </div>
                             </div>
@@ -1148,12 +1148,12 @@ const AnnotationDetail = () => {
                             {/* Clinical Findings Section */}
                             <div>
                                 <div className="flex items-center space-x-2 mb-6">
-                                    <ClipboardList className="w-5 h-5 text-blue-600" />
-                                    <h3 className="text-lg font-semibold text-gray-800">Résultats Cliniques</h3>
-                                    <div className="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent"></div>
+                                    <ClipboardList className="w-5 h-5 text-indigo-600" />
+                                    <h3 className="text-lg font-semibold text-slate-800">Résultats Cliniques</h3>
+                                    <div className="flex-1 h-px bg-gradient-to-r from-indigo-200 to-transparent"></div>
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    <label className="block text-sm font-medium text-slate-700 mb-2">
                                         Observations et résultats détaillés
                                     </label>
                                     <textarea
@@ -1162,7 +1162,7 @@ const AnnotationDetail = () => {
                                         onChange={handleReportDataChange}
                                         rows="5"
                                         placeholder="Décrivez les observations et résultats de l'examen..."
-                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all outline-none resize-none"
+                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all outline-none resize-none"
                                     />
                                 </div>
                             </div>
@@ -1170,12 +1170,12 @@ const AnnotationDetail = () => {
                             {/* Conclusion Section */}
                             <div>
                                 <div className="flex items-center space-x-2 mb-6">
-                                    <CheckCircle className="w-5 h-5 text-blue-600" />
-                                    <h3 className="text-lg font-semibold text-gray-800">Conclusion</h3>
-                                    <div className="flex-1 h-px bg-gradient-to-r from-blue-200 to-transparent"></div>
+                                    <CheckCircle className="w-5 h-5 text-indigo-600" />
+                                    <h3 className="text-lg font-semibold text-slate-800">Conclusion</h3>
+                                    <div className="flex-1 h-px bg-gradient-to-r from-indigo-200 to-transparent"></div>
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                                    <label className="block text-sm font-medium text-slate-700 mb-2">
                                         Diagnostic et recommandations
                                     </label>
                                     <textarea
@@ -1184,7 +1184,7 @@ const AnnotationDetail = () => {
                                         onChange={handleReportDataChange}
                                         rows="3"
                                         placeholder="Résumez le diagnostic et les recommandations..."
-                                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-50 transition-all outline-none resize-none"
+                                        className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-50 transition-all outline-none resize-none"
                                     />
                                 </div>
                             </div>
@@ -1192,11 +1192,11 @@ const AnnotationDetail = () => {
                     </div>
 
                     {/* Footer */}
-                    <div className="bg-gray-50 px-8 py-6 border-t border-gray-100">
+                    <div className="bg-slate-50 px-8 py-6 border-t border-slate-100">
                         <div className="flex justify-end space-x-4">
                             <button
                                 onClick={() => setShowReportModal(false)}
-                                className="px-6 py-3 border border-gray-300 rounded-xl text-gray-700 hover:bg-gray-100 hover:border-gray-400 transition-all font-medium"
+                                className="px-6 py-3 border border-slate-300 rounded-xl text-slate-700 hover:bg-slate-100 hover:border-slate-400 transition-all font-medium"
                             >
                                 Annuler
                             </button>
@@ -1205,7 +1205,7 @@ const AnnotationDetail = () => {
                                     setShowReportModal(false);
                                     exportToPDF();
                                 }}
-                                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all font-medium shadow-lg hover:shadow-xl flex items-center space-x-2"
+                                className="px-6 py-3 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white rounded-xl hover:from-indigo-700 hover:to-indigo-800 transition-all font-medium shadow-lg hover:shadow-xl flex items-center space-x-2"
                             >
                                 <FileText className="w-4 h-4" />
                                 <span>Générer PDF</span>
@@ -1222,12 +1222,12 @@ const AnnotationDetail = () => {
             {showReportModal && <ReportModal />}
             <div className='flex space-x-4'>
                 <div className="w-72 sapace-y-2 flex-col  rounded-lg ">
-                    <div className='bg-white rounded-lg space-y-4 border-gray-300 border mb-2  p-4'>
+                    <div className='bg-white rounded-lg space-y-4 border-slate-300 border mb-2  p-4'>
                         <h2 className="text-2xl font-bold mb-4">Annotation Tools</h2>
                         <div className="flex items-center space-x-2 mb-4">
                             <button
                                 onClick={handleZoomOut}
-                                className="px-2 py-1 bg-gray-200 rounded-md hover:bg-gray-300"
+                                className="px-2 py-1 bg-slate-200 rounded-md hover:bg-slate-300"
                                 disabled={zoomConfig.level <= zoomConfig.minZoom}
                             >
                                 -
@@ -1235,14 +1235,14 @@ const AnnotationDetail = () => {
                             <span className="text-sm font-medium">{zoomConfig.level}%</span>
                             <button
                                 onClick={handleZoomIn}
-                                className="px-2 py-1 bg-gray-200 rounded-md hover:bg-gray-300"
+                                className="px-2 py-1 bg-slate-200 rounded-md hover:bg-slate-300"
                                 disabled={zoomConfig.level >= zoomConfig.maxZoom}
                             >
                                 +
                             </button>
                             <button
                                 onClick={handleReset}
-                                className="px-2 py-1 bg-gray-200 rounded-md hover:bg-gray-300 text-xs"
+                                className="px-2 py-1 bg-slate-200 rounded-md hover:bg-slate-300 text-xs"
                             >
                                 Reset
                             </button>
@@ -1250,7 +1250,7 @@ const AnnotationDetail = () => {
                         <div className="flex items-center space-x-4">
 
                             <button
-                                className={`px-4 py-2 rounded-md ${activeToolType === 'brush' ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'}`}
+                                className={`px-4 py-2 rounded-md ${activeToolType === 'brush' ? 'bg-indigo-500 text-white' : 'bg-slate-200 text-slate-700'}`}
                                 onClick={() => setActiveToolType('brush')}
                             >
                                 <div className="flex items-center">
@@ -1261,7 +1261,7 @@ const AnnotationDetail = () => {
                                 </div>
                             </button>
                             <button
-                                className={`px-4 py-2 rounded-md ${activeToolType === 'eraser' ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'}`}
+                                className={`px-4 py-2 rounded-md ${activeToolType === 'eraser' ? 'bg-indigo-500 text-white' : 'bg-slate-200 text-slate-700'}`}
                                 onClick={() => setActiveToolType('eraser')}
                             >
                                 <div className="flex items-center">
@@ -1275,7 +1275,7 @@ const AnnotationDetail = () => {
 
                         {/* Brush Size Control */}
                         <div className="flex-col items-center w-full space-x-4">
-                            <div className="font-medium text-gray-700">Brush Size:</div>
+                            <div className="font-medium text-slate-700">Brush Size:</div>
                             <div className='flex w-full'>
                                 <input
                                     type="range"
@@ -1285,13 +1285,13 @@ const AnnotationDetail = () => {
                                     onChange={(e) => changeBrushSize(parseInt(e.target.value))}
                                     className="w-full"
                                 />
-                                <div className="px-2 py-1 bg-gray-100 rounded-md text-sm">{brushConfig.size}px</div>
+                                <div className="px-2 py-1 bg-slate-100 rounded-md text-sm">{brushConfig.size}px</div>
                             </div>
                         </div>
                         {/* Brush Color (only visible when brush is active) */}
                         {activeToolType === 'brush' && (
                             <div className="flex items-center space-x-4">
-                                <div className="font-medium text-gray-700">Color:</div>
+                                <div className="font-medium text-slate-700">Color:</div>
                                 <input
                                     type="color"
                                     value={brushConfig.color}
@@ -1302,14 +1302,14 @@ const AnnotationDetail = () => {
                         )}
                         <div className="flex items-center space-x-2">
                             <button
-                                className="px-3 py-1 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300"
+                                className="px-3 py-1 bg-slate-200 text-slate-700 rounded-md hover:bg-slate-300"
                                 onClick={undoLastAnnotation}
                                 disabled={annotationHistory.length === 0}
                             >
                                 Undo
                             </button>
                             <button
-                                className="px-3 py-1 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300"
+                                className="px-3 py-1 bg-slate-200 text-slate-700 rounded-md hover:bg-slate-300"
                                 onClick={clearAnnotations}
                                 disabled={annotationHistory.length === 0}
                             >
@@ -1318,16 +1318,16 @@ const AnnotationDetail = () => {
                         </div>
                     </div>
 
-                    <div className='bg-white rounded-lg border-gray-300 border  p-4'>
+                    <div className='bg-white rounded-lg border-slate-300 border  p-4'>
 
                         <div className="space-y-4">
 
                             <div>
-                                <p className="text-gray-600 mb-2">Region :</p>
+                                <p className="text-slate-600 mb-2">Region :</p>
                                 <select
                                     value={selectedRegion}
                                     onChange={(e) => setSelectedRegion(e.target.value)}
-                                    className="w-full bg-gray-100 p-2 rounded-md border border-gray-300"
+                                    className="w-full bg-slate-100 p-2 rounded-md border border-slate-300"
                                 >
                                     {moroccanRegions.map((region) => (
                                         <option key={region.value} value={region.value}>
@@ -1338,11 +1338,11 @@ const AnnotationDetail = () => {
                             </div>
 
                             <div>
-                                <p className="text-gray-600 mb-2">Lesion Type :</p>
+                                <p className="text-slate-600 mb-2">Lesion Type :</p>
                                 <select
                                     value={selectedLesionType}
                                     onChange={(e) => setSelectedLesionType(e.target.value)}
-                                    className="w-full bg-gray-100 p-2 rounded-md border border-gray-300"
+                                    className="w-full bg-slate-100 p-2 rounded-md border border-slate-300"
                                 >
                                     {lesionTypes.map((lesion) => (
                                         <option key={lesion.value} value={lesion.value}>
@@ -1353,11 +1353,11 @@ const AnnotationDetail = () => {
                             </div>
 
                             <div>
-                                <p className="text-gray-600 mb-2">BI-RADS Rating :</p>
+                                <p className="text-slate-600 mb-2">BI-RADS Rating :</p>
                                 <select
                                     value={selectedCategory}
                                     onChange={(e) => setSelectedCategory(e.target.value)}
-                                    className="w-full bg-gray-100 p-2 rounded-md border border-gray-300"
+                                    className="w-full bg-slate-100 p-2 rounded-md border border-slate-300"
                                 >
                                     {biRadsCategories.map((category) => (
                                         <option key={category.value} value={category.value}>
@@ -1368,11 +1368,11 @@ const AnnotationDetail = () => {
                             </div>
                             {/* New notes field */}
                             <div>
-                                <p className="text-gray-600 mb-2">Notes :</p>
+                                <p className="text-slate-600 mb-2">Notes :</p>
                                 <textarea
                                     value={notes}
                                     onChange={(e) => setNotes(e.target.value)}
-                                    className="w-full bg-gray-100 p-2 rounded-md border border-gray-300 h-24"
+                                    className="w-full bg-slate-100 p-2 rounded-md border border-slate-300 h-24"
                                     placeholder="Add any additional findings or notes here..."
                                 />
                             </div>
@@ -1380,7 +1380,7 @@ const AnnotationDetail = () => {
 
                             {/* Save button */}
                             <button
-                                className={`w-full py-3 rounded-md flex items-center justify-center ${saving ? 'bg-gray-400' : saveSuccess ? 'bg-green-500' : 'bg-green-500 hover:bg-green-600'
+                                className={`w-full py-3 rounded-md flex items-center justify-center ${saving ? 'bg-slate-400' : saveSuccess ? 'bg-green-500' : 'bg-green-500 hover:bg-green-600'
                                     } text-white`}
                                 onClick={UpdateAnnotation}
                                 disabled={saving}
@@ -1418,11 +1418,11 @@ const AnnotationDetail = () => {
 
 
                 </div>
-                <div className="container mx-auto max-w-6xl p-4 bg-gray-50 min-h-screen">
+                <div className="container mx-auto max-w-6xl p-4 bg-slate-50 min-h-screen">
                     {/* Header */}
                     <div className="mb-6 flex justify-between items-center">
                         <a href='/MyAnnotationHistory' className='hover:cursor-pointer'>
-                            <button className="flex items-center text-blue-600 hover:text-blue-800">
+                            <button className="flex items-center text-indigo-600 hover:text-indigo-800">
                                 <svg className="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                                 </svg>
@@ -1431,7 +1431,7 @@ const AnnotationDetail = () => {
                         </a>
                         <div className="flex items-center space-x-2">
                             <button
-                                className={`px-4 py-2 border ${showStats ? 'bg-blue-500 text-white' : 'bg-white text-gray-700'} rounded hover:bg-blue-600 hover:text-white`}
+                                className={`px-4 py-2 border ${showStats ? 'bg-indigo-500 text-white' : 'bg-white text-slate-700'} rounded hover:bg-indigo-600 hover:text-white`}
                                 onClick={() => setShowStats(!showStats)}
                             >
                                 {showStats ? 'Hide Statistics' : 'Show Statistics'}
@@ -1439,7 +1439,7 @@ const AnnotationDetail = () => {
 
                             <button
                                 data-export-button
-                                className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 flex items-center space-x-2"
+                                className="px-4 py-2 bg-indigo-500 text-white rounded hover:bg-indigo-600 flex items-center space-x-2"
                                 onClick={handleExportPDF}
                             >
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1455,7 +1455,7 @@ const AnnotationDetail = () => {
                     {/* Main Content */}
                     <div className="bg-white rounded-lg shadow-lg overflow-hidden">
                         {/* Title Bar */}
-                        <div className="bg-gray-800 text-white p-6">
+                        <div className="bg-slate-800 text-white p-6">
                             <div className="flex justify-between items-center">
                                 <h1 className="text-2xl font-bold">
                                     Annotation Details
@@ -1469,20 +1469,20 @@ const AnnotationDetail = () => {
                         {/* Image Metadata */}
                         <div className="grid grid-cols-4 gap-4 mt-3 text-sm bg-white p-3 rounded-md shadow-sm">
                             <div>
-                                <span className="font-semibold text-gray-700">ID:</span>
-                                <span className="ml-2 text-gray-600">{annotation._id.substring(0, 10)}</span>
+                                <span className="font-semibold text-slate-700">ID:</span>
+                                <span className="ml-2 text-slate-600">{annotation._id.substring(0, 10)}</span>
                             </div>
                             <div>
-                                <span className="font-semibold text-gray-700">File Name:</span>
-                                <span className="ml-2 text-gray-600">{annotation.file_name}</span>
+                                <span className="font-semibold text-slate-700">File Name:</span>
+                                <span className="ml-2 text-slate-600">{annotation.file_name}</span>
                             </div>
                             <div>
-                                <span className="font-semibold text-gray-700">Annotaded By:</span>
-                                <span className="ml-2 text-gray-600">{annotation.annotator_name}</span>
+                                <span className="font-semibold text-slate-700">Annotaded By:</span>
+                                <span className="ml-2 text-slate-600">{annotation.annotator_name}</span>
                             </div>
                             <div>
-                                <span className="font-semibold text-gray-700">Upload Date:</span>
-                                <span className="ml-2 text-gray-600">
+                                <span className="font-semibold text-slate-700">Upload Date:</span>
+                                <span className="ml-2 text-slate-600">
                                     {new Date(annotation.annotation_date).toLocaleDateString()}
                                 </span>
                             </div>
@@ -1490,12 +1490,12 @@ const AnnotationDetail = () => {
 
                         {/* Stats Section */}
                         {showStats && (
-                            <div className="p-6 border-b border-gray-200">
+                            <div className="p-6 border-b border-slate-200">
                                 <h2 className="text-xl font-bold mb-4">Image Annotation Statistics</h2>
 
                                 {loadingStats ? (
                                     <div className="flex justify-center items-center py-8">
-                                        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
+                                        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-500"></div>
                                     </div>
                                 ) : statsError ? (
                                     <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
@@ -1504,15 +1504,15 @@ const AnnotationDetail = () => {
                                 ) : imageStats ? (
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         {/* Basic Statistics */}
-                                        <div className="bg-gray-50 p-4 rounded-lg shadow-sm">
+                                        <div className="bg-slate-50 p-4 rounded-lg shadow-sm">
                                             <h3 className="text-lg font-semibold mb-3">Overview</h3>
                                             <div className="grid grid-cols-2 gap-4">
                                                 <div className="bg-white p-3 rounded-md shadow-sm">
-                                                    <div className="text-sm text-gray-500">Total Annotations</div>
+                                                    <div className="text-sm text-slate-500">Total Annotations</div>
                                                     <div className="text-2xl font-bold">{imageStats.total_annotations}</div>
                                                 </div>
                                                 <div className="bg-white p-3 rounded-md shadow-sm">
-                                                    <div className="text-sm text-gray-500">Unique Annotators</div>
+                                                    <div className="text-sm text-slate-500">Unique Annotators</div>
                                                     <div className="text-2xl font-bold">{imageStats.unique_annotators}</div>
                                                 </div>
                                             </div>
@@ -1520,19 +1520,19 @@ const AnnotationDetail = () => {
                                             {/* Consensus Information */}
                                             {imageStats.consensus_data && imageStats.unique_annotators > 1 && (
                                                 <div className="mt-4 bg-white p-3 rounded-md shadow-sm">
-                                                    <h4 className="font-semibold text-gray-700 mb-2">Consensus Analysis</h4>
+                                                    <h4 className="font-semibold text-slate-700 mb-2">Consensus Analysis</h4>
                                                     <div className="space-y-2">
                                                         <div className="flex justify-between">
                                                             <span>Most Common BI-RADS:</span>
                                                             <span className="font-medium">{getBiRadsCategoryLabel(imageStats.consensus_data.most_common_birads)}</span>
                                                         </div>
-                                                        <div className="w-full bg-gray-200 rounded-full h-2.5">
+                                                        <div className="w-full bg-slate-200 rounded-full h-2.5">
                                                             <div
-                                                                className="bg-blue-600 h-2.5 rounded-full"
+                                                                className="bg-indigo-600 h-2.5 rounded-full"
                                                                 style={{ width: `${imageStats.consensus_data.birads_agreement_percentage}%` }}
                                                             ></div>
                                                         </div>
-                                                        <div className="text-sm text-gray-500 text-right">
+                                                        <div className="text-sm text-slate-500 text-right">
                                                             {imageStats.consensus_data.birads_agreement_percentage}% agreement
                                                         </div>
 
@@ -1540,13 +1540,13 @@ const AnnotationDetail = () => {
                                                             <span>Most Common Lesion Type:</span>
                                                             <span className="font-medium">{getLesionTypeLabel(imageStats.consensus_data.most_common_lesion)}</span>
                                                         </div>
-                                                        <div className="w-full bg-gray-200 rounded-full h-2.5">
+                                                        <div className="w-full bg-slate-200 rounded-full h-2.5">
                                                             <div
                                                                 className="bg-purple-600 h-2.5 rounded-full"
                                                                 style={{ width: `${imageStats.consensus_data.lesion_agreement_percentage}%` }}
                                                             ></div>
                                                         </div>
-                                                        <div className="text-sm text-gray-500 text-right">
+                                                        <div className="text-sm text-slate-500 text-right">
                                                             {imageStats.consensus_data.lesion_agreement_percentage}% agreement
                                                         </div>
                                                     </div>
@@ -1557,14 +1557,14 @@ const AnnotationDetail = () => {
                                         {/* Distribution Charts */}
                                         <div className="space-y-4">
                                             {/* BI-RADS Distribution */}
-                                            <div className="bg-gray-50 p-4 rounded-lg shadow-sm">
+                                            <div className="bg-slate-50 p-4 rounded-lg shadow-sm">
                                                 <h3 className="text-lg font-semibold mb-3">BI-RADS Distribution</h3>
                                                 <div className="space-y-2">
                                                     {imageStats.birads_distribution.map((birads) => (
                                                         <div key={birads.category} className="flex items-center">
                                                             <div className="w-24 text-sm">BI-RADS {birads.category}</div>
                                                             <div className="flex-1 mx-2">
-                                                                <div className="w-full bg-gray-200 rounded-full h-2.5">
+                                                                <div className="w-full bg-slate-200 rounded-full h-2.5">
                                                                     <div
                                                                         className="h-2.5 rounded-full"
                                                                         style={{
@@ -1581,7 +1581,7 @@ const AnnotationDetail = () => {
                                             </div>
 
                                             {/* Lesion Type Distribution */}
-                                            <div className="bg-gray-50 p-4 rounded-lg shadow-sm">
+                                            <div className="bg-slate-50 p-4 rounded-lg shadow-sm">
                                                 <h3 className="text-lg font-semibold mb-3">Lesion Type Distribution</h3>
                                                 <div className="space-y-2">
                                                     {imageStats.lesion_distribution.map((lesion) => (
@@ -1590,7 +1590,7 @@ const AnnotationDetail = () => {
                                                                 {getLesionTypeLabel(lesion.lesion_type)}
                                                             </div>
                                                             <div className="flex-1 mx-2">
-                                                                <div className="w-full bg-gray-200 rounded-full h-2.5">
+                                                                <div className="w-full bg-slate-200 rounded-full h-2.5">
                                                                     <div
                                                                         className="h-2.5 rounded-full"
                                                                         style={{
@@ -1608,7 +1608,7 @@ const AnnotationDetail = () => {
                                         </div>
 
                                         {/* User Distribution */}
-                                        <div className="md:col-span-2 bg-gray-50 p-4 rounded-lg shadow-sm">
+                                        <div className="md:col-span-2 bg-slate-50 p-4 rounded-lg shadow-sm">
                                             <h3 className="text-lg font-semibold mb-3">Annotator Distribution</h3>
                                             <div className="overflow-x-auto">
                                                 <table className="min-w-full bg-white">
@@ -1621,14 +1621,14 @@ const AnnotationDetail = () => {
                                                     </thead>
                                                     <tbody>
                                                         {imageStats.user_distribution.map((user, index) => (
-                                                            <tr key={user.user_id} className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
+                                                            <tr key={user.user_id} className={index % 2 === 0 ? 'bg-slate-50' : 'bg-white'}>
                                                                 <td className="py-2 px-4">{user.annotator_name || user.user_id}</td>
                                                                 <td className="py-2 px-4">{user.count}</td>
                                                                 <td className="py-2 px-4 text-right">
                                                                     <div className="flex items-center justify-end">
-                                                                        <div className="w-24 bg-gray-200 rounded-full h-2.5 mr-2">
+                                                                        <div className="w-24 bg-slate-200 rounded-full h-2.5 mr-2">
                                                                             <div
-                                                                                className="bg-blue-600 h-2.5 rounded-full"
+                                                                                className="bg-indigo-600 h-2.5 rounded-full"
                                                                                 style={{ width: `${user.percentage}%` }}
                                                                             ></div>
                                                                         </div>
@@ -1643,7 +1643,7 @@ const AnnotationDetail = () => {
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="text-center py-4 text-gray-500">
+                                    <div className="text-center py-4 text-slate-500">
                                         No statistics available for this image
                                     </div>
                                 )}
@@ -1659,8 +1659,8 @@ const AnnotationDetail = () => {
 
                                     <div className="grid grid-cols-3 gap-4 p-4">
                                         {/* originale Image */}
-                                        <div className="border border-gray-300 bg-black rounded-lg overflow-hidden relative">
-                                            <div className="bg-gray-200 p-2 text-center font-semibold">
+                                        <div className="border border-slate-300 bg-black rounded-lg overflow-hidden relative">
+                                            <div className="bg-slate-200 p-2 text-center font-semibold">
                                                 Original Image (Draw Annotations)
                                             </div>
                                             <div
@@ -1697,8 +1697,8 @@ const AnnotationDetail = () => {
 
                                         {/* Predicted Mask */}
                                         {/* Predicted Mask */}
-                                        <div className=" bg-black border border-gray-300 rounded-lg overflow-hidden">
-                                            <div className="bg-gray-200 p-2 text-center font-semibold">
+                                        <div className=" bg-black border border-slate-300 rounded-lg overflow-hidden">
+                                            <div className="bg-slate-200 p-2 text-center font-semibold">
                                                 Predicted Mask 
                                             </div>
                                             <div
@@ -1731,8 +1731,8 @@ const AnnotationDetail = () => {
 
                                         {/* Overlay Mask */}
                                         {annotation.annotation_base64 ? (
-                                            <div className="border border-gray-300 bg-black rounded-lg overflow-hidden">
-                                                <div className="bg-gray-200 p-2 text-center font-semibold">
+                                            <div className="border border-slate-300 bg-black rounded-lg overflow-hidden">
+                                                <div className="bg-slate-200 p-2 text-center font-semibold">
                                                     Annotaded Mask
                                                 </div>
                                                 <div className="w-full h-auto flex items-center justify-center overflow-auto">
@@ -1753,7 +1753,7 @@ const AnnotationDetail = () => {
 
                             ) : (
                                 <div className="flex w-full justify-center items-center h-screen">
-                                    <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-blue-500"></div>
+                                    <div className="animate-spin rounded-full h-32 w-32 border-t-2 border-indigo-500"></div>
                                 </div>
                             )}
 
